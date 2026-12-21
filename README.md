@@ -7,8 +7,7 @@ prediction game** — pick a score, save it in your browser, and track bragging 
 > Unofficial fan project. Not affiliated with Chelsea FC. No club crests or photos —
 > text, CSS and SVG only.
 
-**Live demo:** _placeholder — add the GitHub Pages link here once published_
-(`https://dextrox007.github.io/chelsea-match-centre/` if Pages is enabled on `main`).
+**Live demo:** https://dextrox007.github.io/chelsea-match-centre/
 
 ## Screenshots
 
