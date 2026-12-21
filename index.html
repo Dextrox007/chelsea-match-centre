@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chelsea Match Centre</title>
+<meta name="description" content="Chelsea fixtures, results, league table and the Desmond vs Aria prediction game.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Stamford Bridge &middot; Premier League 2026/27</p>
+    <h1>Chelsea <span>Match Centre</span></h1>
+    <p class="sub">Fixtures, results, the table — and the prediction game that decides bragging rights.</p>
+    <p class="stamp" id="dataStamp"></p>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="card next" aria-labelledby="nextTitle">
+    <h2 id="nextTitle">Next match</h2>
+    <div id="nextMatch"></div>
+    <div class="countdown" id="countdown" aria-live="polite"></div>
+    <div class="form-row"><span>Form (newest first)</span><span id="formGuide" class="form"></span></div>
+  </section>
+
+  <section class="card predict" aria-labelledby="predictTitle">
+    <h2 id="predictTitle">Desmond vs Aria — predictions</h2>
+    <p class="deal" id="dealText"></p>
+    <form id="predictionForm">
+      <label>Your name
+        <select id="player"><option>Desmond</option><option>Aria</option></select>
+      </label>
+      <label>Match
+        <select id="matchSelect"></select>
+      </label>
+      <div class="score-inputs">
+        <label>Chelsea <input id="homeScore" type="number" min="0" max="15" value="2" required></label>
+        <span>–</span>
+        <label><span id="awayLabel">Away</span> <input id="awayScore" type="number" min="0" max="15" value="1" required></label>
+      </div>
+      <button type="submit">Save prediction</button>
+    </form>
+    <div class="tally" id="tally"></div>
+    <ul class="saved" id="savedList"></ul>
+    <p class="hint">Saved in your browser (localStorage). Scoring: exact score = 3 pts, correct result = 1 pt — settled once a result is added to <code>js/data.js</code>.</p>
+  </section>
+
+  <section class="card" aria-labelledby="resultsTitle">
+    <h2 id="resultsTitle">Recent results</h2>
+    <ul class="matches" id="resultsList"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="fixturesTitle">
+    <h2 id="fixturesTitle">Upcoming fixtures</h2>
+    <ul class="matches" id="fixturesList"></ul>
+  </section>
+
+  <section class="card wide" aria-labelledby="tableTitle">
+    <h2 id="tableTitle">League table</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Unofficial fan project by Desmond. Not affiliated with Chelsea FC. No crests or photos — text, CSS and SVG only.</p>
+  <p id="sourceLine"></p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
