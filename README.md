@@ -10,15 +10,27 @@ browser, and track bragging rights.
 
 **Live demo:** https://dextrox007.github.io/chelsea-match-centre/
 
-## Screenshots
+## Share card
 
-_Placeholder — drop screenshots in `docs/` and link them here, e.g._
-`![Home](docs/home.png)` · `![Prediction game](docs/predictions.png)` · `![Mobile](docs/mobile.png)`
+![Chelsea Match Centre share card](assets/og-image.svg)
+
+The 1200×630 share-preview image used by the Open Graph / Twitter card tags, so
+the live link unfurls with a proper matchday poster. (Design image, not a
+screenshot. A PNG version lives in `docs/og-image.png` for platforms that don't
+render SVG previews — upload it to `assets/` on GitHub and point the `og:image`
+tags at it if needed.)
 
 ## Features
 
 - **Matchday-poster design** — dark navy, floodlit hero, strong type, tasteful hover states, reduced-motion support
 - **Next match hero + live countdown tiles** (days / hours / mins / secs) to kick-off
+- **Live match mode** — at kick-off the poster flips to a pulsing LIVE state with
+  a clock-estimated minute; it tries the Premier League live score feed in-browser
+  and falls back gracefully (the feed is CORS-restricted to premierleague.com, so
+  on GitHub Pages the score lands with the next data update)
+- **Top scorers** — Chelsea's leading Premier League goalscorers, refreshed by the daily update
+- **Team news** — fit / doubt / out list, curated and date-stamped with its source
+- **Share preview** — Open Graph + Twitter card tags with a 1200×630 matchday share image
 - **Form guide** (last five, newest first)
 - **Prediction face-off** — Desmond vs Aria, saved with `localStorage`;
   exact score = 3 points, correct result = 1 point, settled automatically when a result lands
@@ -32,7 +44,7 @@ _Placeholder — drop screenshots in `docs/` and link them here, e.g._
 `js/data.js` is refreshed **automatically every day at 06:00 UTC** by GitHub
 Actions ([`.github/workflows/update-data.yml`](.github/workflows/update-data.yml)),
 which runs [`scripts/update-data.mjs`](scripts/update-data.mjs). The script
-fetches Chelsea's recent results, upcoming fixtures and the Premier League
+fetches Chelsea's recent results, upcoming fixtures, top scorers and the Premier League
 table from the Premier League's public Pulselive API (the same JSON
 premierleague.com uses — no API key or repo secret needed, and nothing is
 exposed in the page), validates the data (20 table rows, points/GD arithmetic,
@@ -76,11 +88,15 @@ Clone from VS Code instead: `Ctrl/Cmd + Shift + P` → **Git: Clone** → paste
 
 ```
 chelsea-match-centre/
-├── index.html
+├── index.html            # Open Graph / Twitter share tags included
+├── assets/
+│   └── og-image.svg      # 1200×630 share-preview image
+├── docs/
+│   └── og-image.png      # PNG share card (manual upload for SVG-averse platforms)
 ├── css/style.css
 ├── js/
-│   ├── data.js           # fixtures, results, table (auto-updated daily)
-│   └── app.js            # rendering, countdown tiles, prediction game
+│   ├── data.js           # fixtures, results, scorers, team news, table (auto-updated daily)
+│   └── app.js            # rendering, countdown/live mode, prediction game
 ├── scripts/
 │   └── update-data.mjs  # fetches + validates Premier League data
 ├── .github/workflows/
@@ -97,9 +113,11 @@ HTML5 · CSS3 (grid, custom properties, media queries) · vanilla JavaScript
 
 - [x] Live data via daily GitHub Actions update (Premier League Pulselive API)
 - [x] Settle predictions automatically when results land
-- [ ] Player stats / top scorers section
+- [x] Player stats / top scorers section
+- [x] Live match mode + share preview image
 - [ ] Dark mode toggle
-- [ ] Publish with GitHub Pages and add screenshots above
+- [x] Publish with GitHub Pages
+- [ ] Visitor prediction league (needs a backend)
 
 ## Author
 

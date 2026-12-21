@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04122e"/><stop offset=".55" stop-color="#034694"/><stop offset="1" stop-color="#071c42"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#a0cdff" stop-opacity=".5"/><stop offset="1" stop-color="#a0cdff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" x2="1">
+      <stop offset="0" stop-color="#12c48d"/><stop offset=".5" stop-color="#2f8cff"/><stop offset="1" stop-color="#e09a5f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="90" cy="40" r="330" fill="url(#glow)"/>
+  <circle cx="1130" cy="30" r="330" fill="url(#glow)"/>
+  <g stroke="#ffffff" stroke-opacity=".05" stroke-width="42">
+    <path d="M-120 630 L420 -60"/><path d="M120 690 L660 -60"/><path d="M360 690 L900 -60"/><path d="M600 690 L1140 -60"/><path d="M840 690 L1380 -60"/>
+  </g>
+  <rect width="1200" height="12" fill="url(#bar)"/>
+  <circle cx="600" cy="168" r="62" fill="#034694" stroke="#ffd9b8" stroke-width="6"/>
+  <circle cx="600" cy="168" r="44" fill="none" stroke="#ffd9b8" stroke-width="3" stroke-opacity=".7"/>
+  <text x="600" y="192" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="900" fill="#ffffff" text-anchor="middle">C</text>
+  <text x="600" y="300" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="8" fill="#ffd9b8" text-anchor="middle">STAMFORD BRIDGE · MATCHDAY</text>
+  <text x="600" y="392" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="900" fill="#ffffff" text-anchor="middle">CHELSEA</text>
+  <text x="600" y="478" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="900" fill="#2f8cff" text-anchor="middle">MATCH CENTRE</text>
+  <text x="600" y="552" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#bcd6f7" text-anchor="middle">Fixtures · Results · Table · Top scorers · Predictions</text>
+</svg>

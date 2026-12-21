@@ -98,6 +98,7 @@ function mapResult(f) {
 function mapFixture(f) {
   const { names, d } = fixtureParts(f);
   return {
+    fixtureId: f.id ? num(f.id, "fixture id") : null,
     id: `${d.toISOString().slice(0, 10)}-${slug(names[0])}-${slug(names[1])}`,
     date: fmtDate(d, true),
     home: names[0],
@@ -140,6 +141,27 @@ function mapTable(entries) {
   });
   if (!table.some((r) => r[1] === "Chelsea")) fail("Chelsea missing from league table");
   return table;
+}
+
+const POSITIONS = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" };
+async function fetchTopScorers(compSeasonId) {
+  const url = `${BASE}/stats/ranked/players/goals?page=0&pageSize=8&compSeasons=${compSeasonId}` +
+    `&comps=1&teams=${CHELSEA_TEAM_ID}&compCodeForActivePlayer=EN_PR&altIds=true`;
+  const d = await fetchJson(url);
+  const content = d.stats?.content;
+  if (!Array.isArray(content) || !content.length) fail("No Chelsea top scorers returned");
+  const scorers = content.map((c) => ({
+    rank: num(c.rank, "scorer rank"),
+    name: String(c.owner?.name?.display || ""),
+    position: POSITIONS[c.owner?.info?.position] || "",
+    goals: num(c.value, "scorer goals"),
+  }));
+  scorers.forEach((p, i) => {
+    if (!p.name) fail(`Scorer ${i} has no name`);
+    if (p.goals < 0) fail(`${p.name}: negative goals`);
+    if (i > 0 && scorers[i - 1].goals < p.goals) fail("Scorers not sorted by goals");
+  });
+  return scorers;
 }
 
 async function main() {
@@ -186,6 +208,39 @@ async function main() {
     if (m) deal = JSON.parse(m[1]);
   } catch { /* first run: no existing file */ }
 
+  // Team news is curated by hand (no reliable API): preserve it verbatim
+  // across updates, like the deal text. Edit js/data.js teamNews/teamNewsMeta
+  // (or seed below on first run) and the daily job carries it forward.
+  let teamNews = [];
+  let teamNewsMeta = null;
+  const tnMatch = existing.match(/"teamNews":\s*(\[[\s\S]*?\n  \])/);
+  const tnMetaMatch = existing.match(/"teamNewsMeta":\s*(\{[\s\S]*?\n  \})/);
+  try { if (tnMatch) teamNews = JSON.parse(tnMatch[1]); } catch { teamNews = []; }
+  try { if (tnMetaMatch) teamNewsMeta = JSON.parse(tnMetaMatch[1]); } catch { teamNewsMeta = null; }
+  if (!teamNews.length) {
+    // Seed verified 21 Dec 2026 (Chelsea official site match preview).
+    teamNews = [
+      { player: "João Pedro", status: "doubt", note: "Back in training after two months out with a thigh injury; Alonso optimistic, assessed before Villa, unlikely to start." },
+      { player: "Moisés Caicedo", status: "fit", note: "Clean bill of health after a knock at Manchester City; fine for Monday." },
+      { player: "Emmanuel Emegha", status: "out", note: "Hamstring injury suffered at Manchester City; unavailable, expected to miss a few weeks." },
+      { player: "Reece James", status: "out", note: "Knee injury; remains unavailable." },
+      { player: "Jorrel Hato", status: "out", note: "Back problem; unavailable." },
+      { player: "Aaron Anselmino", status: "out", note: "Thigh injury; unavailable." },
+    ];
+    teamNewsMeta = { checked: "21 December 2026", source: "chelseafc.com match preview" };
+  }
+
+  // Top scorers: best effort — if the stats endpoint fails, keep the
+  // previous snapshot's scorers rather than failing the whole update.
+  let topScorers = [];
+  try {
+    topScorers = await fetchTopScorers(compSeason.id);
+  } catch (err) {
+    console.log(`Top scorers fetch failed (${err.message}); preserving previous.`);
+    const prevScorers = existing.match(/"topScorers":\s*(\[[\s\S]*?\n  \])/);
+    try { if (prevScorers) topScorers = JSON.parse(prevScorers[1]); } catch { topScorers = []; }
+  }
+
   // Cross-check against the existing snapshot: Chelsea's played/points must
   // never go backwards within a season (guards against a stale/wrong source).
   // Skipped when the season label in the old file differs (new season reset).
@@ -209,6 +264,7 @@ async function main() {
     sourceNote: `Auto-updated ${updated} from the Premier League (Pulselive) API, ${seasonLabel}.`,
     nextMatch: {
       id: next.id,
+      fixtureId: next.fixtureId,
       competition: next._round ? `Premier League · Matchday ${next._round}` : "Premier League",
       home: next.home,
       away: next.away,
@@ -219,6 +275,9 @@ async function main() {
     deal,
     results: results.map(({ _d, ...r }) => r),
     fixtures: fixtures.map(({ _d, _round, ...f }) => f),
+    topScorers,
+    teamNews,
+    teamNewsMeta,
     table,
   };
 
@@ -241,6 +300,7 @@ async function main() {
   console.log(`Season: ${seasonLabel}`);
   console.log(`Chelsea: pos ${chelsea[0]}, P${chelsea[2]}, ${chelsea[9]} pts`);
   console.log(`Next: ${next.home} v ${next.away} — ${next.date}`);
+  console.log(`Top scorer: ${topScorers[0] ? `${topScorers[0].name} (${topScorers[0].goals})` : "none"}`);
   console.log(`Latest result: ${results[0].home} ${results[0].homeScore}–${results[0].awayScore} ${results[0].away} (${results[0].date})`);
 
   if (DRY_RUN) {

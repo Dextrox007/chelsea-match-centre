@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var DATA = window.CHELSEA_DATA;
+  var DATA = typeof window !== "undefined" ? window.CHELSEA_DATA : null;
   var KEY = "chelsea-match-centre-predictions-v1";
   var $ = function (id) { return document.getElementById(id); };
 
@@ -29,8 +29,25 @@
     storage.setItem(KEY, JSON.stringify(all));
     return all;
   }
+  /* Match state from kick-off time: pre-match countdown, live window
+     (kick-off to +2.5h), then post-match. Minute is an estimate from the
+     clock, allowing ~15 min for half-time. */
+  var LIVE_WINDOW_MS = 2.5 * 36e5;
+  function matchState(nowMs, kickoffMs) {
+    var elapsed = nowMs - kickoffMs;
+    if (elapsed < 0) return { phase: "pre", msToKickoff: -elapsed };
+    if (elapsed <= LIVE_WINDOW_MS) {
+      var mins = Math.floor(elapsed / 6e4);
+      var label, minute;
+      if (mins < 45) { minute = mins + 1; label = minute + "'"; }
+      else if (mins < 60) { minute = 45; label = "HT (approx)"; }
+      else { minute = Math.min(90, mins - 14); label = minute + "'"; }
+      return { phase: "live", minute: minute, minuteLabel: label };
+    }
+    return { phase: "post" };
+  }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { pointsFor: pointsFor, formFor: formFor, loadPredictions: loadPredictions, savePrediction: savePrediction, KEY: KEY };
+    module.exports = { pointsFor: pointsFor, formFor: formFor, loadPredictions: loadPredictions, savePrediction: savePrediction, matchState: matchState, LIVE_WINDOW_MS: LIVE_WINDOW_MS, KEY: KEY };
     return;
   }
 
@@ -71,20 +88,83 @@
     return "<tr" + cls + "><td>" + r[0] + "</td><td>" + r[1] + "</td>" + cells + "</tr>";
   }).join("");
 
-  /* ---------- countdown ---------- */
+  /* ---------- top scorers + team news ---------- */
+  var scorers = DATA.topScorers || [];
+  $("scorersList").innerHTML = scorers.map(function (p) {
+    return '<li><span class="rank">' + p.rank + '</span><span class="who"><strong>' + p.name +
+      "</strong><small>" + (p.position || "") + '</small></span><span class="goals">' + p.goals +
+      "<small>goals</small></span></li>";
+  }).join("") || '<li class="hint">Scorer data lands with the next daily update.</li>';
+  $("scorersNote").textContent = scorers.length
+    ? "Premier League goals this season, via the daily data update (" + DATA.updated + ")." : "";
+
+  var news = DATA.teamNews || [];
+  $("newsList").innerHTML = news.map(function (n) {
+    return '<li><span class="tag ' + n.status + '">' + n.status + "</span><div><strong>" + n.player +
+      "</strong><p>" + n.note + "</p></div></li>";
+  }).join("") || '<li class="hint">No team news recorded right now.</li>';
+  $("newsNote").textContent = DATA.teamNewsMeta
+    ? "Checked " + DATA.teamNewsMeta.checked + " · Source: " + DATA.teamNewsMeta.source : "";
+
+  /* ---------- countdown / live match mode ---------- */
   var kickoff = new Date(nm.kickoffISO).getTime();
   function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var liveScoreKnown = null;
+  function fetchLiveScore() {
+    /* Best effort: Pulselive only allows premierleague.com origins, so this
+       is expected to be CORS-blocked on GitHub Pages and fall back below. */
+    var url = "https://footballapi.pulselive.com/football/fixtures?teams=4&page=0&pageSize=5&sort=asc&statuses=L";
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (d) {
+      var f = (d.content || []).filter(function (x) {
+        return nm.fixtureId ? x.id === nm.fixtureId
+          : x.teams && x.teams.map(function (t) { return t.team.name; }).join() === [nm.home, nm.away].join();
+      })[0];
+      if (f) liveScoreKnown = { home: f.teams[0].score, away: f.teams[1].score };
+      return liveScoreKnown;
+    }).catch(function () { return null; });
+  }
+  var livePollStarted = false;
   function tick() {
-    var diff = kickoff - Date.now();
-    if (diff <= 0) {
-      $("cdD").textContent = $("cdH").textContent = $("cdM").textContent = $("cdS").textContent = "00";
-      $("kickoffNote").textContent = "Kick-off time — come on Chelsea!";
+    var st = matchState(Date.now(), kickoff);
+    var poster = document.querySelector(".poster");
+    if (st.phase === "pre") {
+      var diff = st.msToKickoff;
+      $("cdD").textContent = pad(Math.floor(diff / 864e5));
+      $("cdH").textContent = pad(Math.floor(diff / 36e5) % 24);
+      $("cdM").textContent = pad(Math.floor(diff / 6e4) % 60);
+      $("cdS").textContent = pad(Math.floor(diff / 1e3) % 60);
+      $("kickoffNote").textContent = "Until kick-off";
+      $("nextTitle").textContent = "Next match";
       return;
     }
-    $("cdD").textContent = pad(Math.floor(diff / 864e5));
-    $("cdH").textContent = pad(Math.floor(diff / 36e5) % 24);
-    $("cdM").textContent = pad(Math.floor(diff / 6e4) % 60);
-    $("cdS").textContent = pad(Math.floor(diff / 1e3) % 60);
+    $("cdD").textContent = $("cdH").textContent = $("cdM").textContent = $("cdS").textContent = "00";
+    if (st.phase === "live") {
+      poster.classList.add("is-live");
+      $("nextTitle").textContent = "Match in progress";
+      $("liveBox").hidden = false;
+      $("liveMinute").textContent = "· " + st.minuteLabel;
+      $("liveScore").textContent = liveScoreKnown
+        ? nm.home + " " + liveScoreKnown.home + "–" + liveScoreKnown.away + " " + nm.away
+        : nm.home + " v " + nm.away;
+      $("liveNote").textContent = liveScoreKnown
+        ? "Live score via Premier League data. Minute is a clock estimate."
+        : "Minute is a clock estimate. Live score feed is blocked in-browser, so the score lands with the next data update — predictions settle then.";
+      $("kickoffNote").textContent = "Come on Chelsea!";
+      if (!livePollStarted) {
+        livePollStarted = true;
+        fetchLiveScore().then(tick);
+        setInterval(function () { fetchLiveScore().then(tick); }, 60000);
+      }
+      return;
+    }
+    /* post-match */
+    poster.classList.remove("is-live");
+    $("liveBox").hidden = true;
+    $("nextTitle").textContent = "Latest match";
+    $("kickoffNote").textContent = "Full time — result and next fixture land with the daily data update (06:00 UTC).";
   }
   tick(); setInterval(tick, 1000);
 

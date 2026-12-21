@@ -7,6 +7,7 @@ window.CHELSEA_DATA = {
   "sourceNote": "Auto-updated 21 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
   "nextMatch": {
     "id": "2026-12-21-chelsea-aston-villa",
+    "fixtureId": 129077,
     "competition": "Premier League · Matchday 16",
     "home": "Chelsea",
     "away": "Aston Villa",
@@ -64,6 +65,7 @@ window.CHELSEA_DATA = {
   ],
   "fixtures": [
     {
+      "fixtureId": 129077,
       "id": "2026-12-21-chelsea-aston-villa",
       "date": "21 Dec 2026 · 20:00",
       "home": "Chelsea",
@@ -72,6 +74,7 @@ window.CHELSEA_DATA = {
       "competition": "Premier League"
     },
     {
+      "fixtureId": 129084,
       "id": "2026-12-27-coventry-city-chelsea",
       "date": "27 Dec 2026 · 14:00",
       "home": "Coventry City",
@@ -80,6 +83,7 @@ window.CHELSEA_DATA = {
       "competition": "Premier League"
     },
     {
+      "fixtureId": 129099,
       "id": "2026-12-30-ipswich-town-chelsea",
       "date": "30 Dec 2026 · 20:15",
       "home": "Ipswich Town",
@@ -88,6 +92,7 @@ window.CHELSEA_DATA = {
       "competition": "Premier League"
     },
     {
+      "fixtureId": 129107,
       "id": "2027-01-03-chelsea-newcastle-united",
       "date": "3 Jan 2027 · 14:00",
       "home": "Chelsea",
@@ -96,6 +101,7 @@ window.CHELSEA_DATA = {
       "competition": "Premier League"
     },
     {
+      "fixtureId": 129115,
       "id": "2027-01-06-crystal-palace-chelsea",
       "date": "6 Jan 2027 · 19:30",
       "home": "Crystal Palace",
@@ -104,6 +110,92 @@ window.CHELSEA_DATA = {
       "competition": "Premier League"
     }
   ],
+  "topScorers": [
+    {
+      "rank": 1,
+      "name": "Morgan Rogers",
+      "position": "Midfielder",
+      "goals": 6
+    },
+    {
+      "rank": 2,
+      "name": "João Pedro",
+      "position": "Forward",
+      "goals": 5
+    },
+    {
+      "rank": 3,
+      "name": "Emmanuel Emegha",
+      "position": "Forward",
+      "goals": 4
+    },
+    {
+      "rank": 3,
+      "name": "Cole Palmer",
+      "position": "Midfielder",
+      "goals": 4
+    },
+    {
+      "rank": 5,
+      "name": "Pedro Neto",
+      "position": "Forward",
+      "goals": 3
+    },
+    {
+      "rank": 6,
+      "name": "Estêvão",
+      "position": "Forward",
+      "goals": 2
+    },
+    {
+      "rank": 6,
+      "name": "Levi Colwill",
+      "position": "Defender",
+      "goals": 2
+    },
+    {
+      "rank": 6,
+      "name": "Jordan Henderson",
+      "position": "Midfielder",
+      "goals": 2
+    }
+  ],
+  "teamNews": [
+    {
+      "player": "João Pedro",
+      "status": "doubt",
+      "note": "Back in training after two months out with a thigh injury; Alonso optimistic, assessed before Villa, unlikely to start."
+    },
+    {
+      "player": "Moisés Caicedo",
+      "status": "fit",
+      "note": "Clean bill of health after a knock at Manchester City; fine for Monday."
+    },
+    {
+      "player": "Emmanuel Emegha",
+      "status": "out",
+      "note": "Hamstring injury suffered at Manchester City; unavailable, expected to miss a few weeks."
+    },
+    {
+      "player": "Reece James",
+      "status": "out",
+      "note": "Knee injury; remains unavailable."
+    },
+    {
+      "player": "Jorrel Hato",
+      "status": "out",
+      "note": "Back problem; unavailable."
+    },
+    {
+      "player": "Aaron Anselmino",
+      "status": "out",
+      "note": "Thigh injury; unavailable."
+    }
+  ],
+  "teamNewsMeta": {
+    "checked": "21 December 2026",
+    "source": "chelseafc.com match preview"
+  },
   "table": [
     [
       1,

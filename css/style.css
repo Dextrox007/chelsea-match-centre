@@ -134,3 +134,39 @@ td:last-child{font-weight:850}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .card:hover,button:hover{transform:none}
 }
+
+/* live match mode */
+.live-box{margin:20px auto 4px;max-width:560px;background:rgba(61,13,9,.34);border:1px solid rgba(255,107,94,.55);
+  border-radius:14px;padding:14px}
+.live-badge{margin:0;font-weight:900;letter-spacing:.22em;color:var(--red);font-size:.95rem}
+.live-badge #liveMinute{color:var(--cream);letter-spacing:.05em}
+.live-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--red);margin-right:8px;
+  animation:pulse 1.4s ease-in-out infinite;vertical-align:baseline}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+.live-score{margin:.25em 0 0;font-size:clamp(1.6rem,5.5vw,2.4rem);font-weight:900;font-variant-numeric:tabular-nums}
+.live-note{margin:.3em 0 0;color:var(--muted);font-size:.88rem}
+.poster.is-live{border-color:rgba(255,107,94,.6)}
+
+/* top scorers + team news */
+.scorers{list-style:none;margin:0;padding:0;counter-reset:scorer}
+.scorers li{display:flex;align-items:center;gap:12px;padding:11px 8px;border-bottom:1px solid var(--line);border-radius:8px}
+.scorers li:last-child{border-bottom:0}
+.scorers li:hover{background:rgba(47,140,255,.1)}
+.scorers .rank{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;flex:none;
+  background:rgba(3,16,40,.72);border:1px solid var(--line);font-weight:900;color:var(--sky)}
+.scorers li:first-child .rank{background:var(--copper);color:var(--navy);border-color:var(--copper)}
+.scorers .who{flex:1}.scorers .who strong{display:block}
+.scorers .who small{color:var(--muted)}
+.scorers .goals{font-size:1.5rem;font-weight:900;font-variant-numeric:tabular-nums}
+.scorers .goals small{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;display:block;text-align:right}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:flex;gap:12px;padding:11px 8px;border-bottom:1px solid var(--line);border-radius:8px;align-items:flex-start}
+.news li:last-child{border-bottom:0}
+.news li:hover{background:rgba(47,140,255,.1)}
+.news .tag{flex:none;text-transform:uppercase;letter-spacing:.1em;font-size:.68rem;font-weight:900;
+  padding:4px 10px;border-radius:999px;margin-top:2px}
+.news .tag.fit{background:rgba(18,196,141,.18);color:var(--emerald);border:1px solid rgba(18,196,141,.5)}
+.news .tag.doubt{background:rgba(224,154,95,.16);color:var(--copper);border:1px solid rgba(224,154,95,.55)}
+.news .tag.out{background:rgba(255,107,94,.14);color:var(--red);border:1px solid rgba(255,107,94,.5)}
+.news strong{display:block}
+.news p{margin:.15em 0 0;color:var(--muted);font-size:.93rem}
