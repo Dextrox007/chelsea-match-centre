@@ -35,7 +35,13 @@
   }
 
   /* ---------- rendering ---------- */
-  $("dataStamp").textContent = "Data snapshot: " + DATA.updated + " · Chelsea 9th, 23 pts from 15";
+  var chelseaRow = DATA.table.filter(function (r) { return r[1] === "Chelsea"; })[0];
+  function ordinal(n) {
+    var s = ["th", "st", "nd", "rd"], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+  $("dataStamp").textContent = "Data snapshot: " + DATA.updated +
+    (chelseaRow ? " · Chelsea " + ordinal(chelseaRow[0]) + ", " + chelseaRow[9] + " pts from " + chelseaRow[2] : "");
   $("sourceLine").textContent = DATA.sourceNote;
   $("dealText").textContent = DATA.deal;
 
@@ -79,8 +85,11 @@
     return '<option value="' + f.id + '">' + f.home + " v " + f.away + " (" + f.date + ")</option>";
   }).join("");
 
+  function matchById(matchId) {
+    return DATA.fixtures.concat(DATA.results).filter(function (x) { return x.id === matchId; })[0];
+  }
   function resultFor(matchId) {
-    var f = DATA.fixtures.filter(function (x) { return x.id === matchId; })[0];
+    var f = matchById(matchId);
     if (!f || f.homeScore === undefined) return null;
     return f;
   }
@@ -90,7 +99,7 @@
     $("savedList").innerHTML = all.map(function (p) {
       var pts = pointsFor(p, resultFor(p.matchId));
       if (pts !== null) totals[p.player] = (totals[p.player] || 0) + pts;
-      var f = DATA.fixtures.filter(function (x) { return x.id === p.matchId; })[0];
+      var f = matchById(p.matchId);
       var label = f ? f.home + " v " + f.away : p.matchId;
       return "<li><strong>" + p.player + "</strong> · " + label + " · " + p.home + "–" + p.away +
         (pts === null ? ' <span class="pill pending">pending</span>' : ' <span class="pill">' + pts + " pts</span>") + "</li>";

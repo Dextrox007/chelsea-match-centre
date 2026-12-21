@@ -25,17 +25,31 @@ _Placeholder — drop screenshots in `docs/` and link them here, e.g._
   exact score = 3 points, correct result = 1 point, settled when a result is added to the data
 - **Mobile responsive**, hover effects, Chelsea blue with emerald/copper accents
 
-## Data
+## Data & auto-update
 
-Snapshot verified **21 December 2026** (Europe/London), before Chelsea v Aston Villa
-(Mon 21 Dec, 20:00, Stamford Bridge): Chelsea 9th, 23 points from 15 games, form D-W-W-L-L.
+`js/data.js` is refreshed **automatically every day at 06:00 UTC** by GitHub
+Actions ([`.github/workflows/update-data.yml`](.github/workflows/update-data.yml)),
+which runs [`scripts/update-data.mjs`](scripts/update-data.mjs). The script
+fetches Chelsea's recent results, upcoming fixtures and the Premier League
+table from the Premier League's public Pulselive API (the same JSON
+premierleague.com uses — no API key or repo secret needed, and nothing is
+exposed in the page), validates the data (20 table rows, points/GD arithmetic,
+Chelsea present, nothing stale or backwards), and commits `js/data.js` only
+when something actually changed.
 
-Sources: Premier League table checked 21 Dec 2026 (The Dugout / LeaguesMap);
-fixtures and results cross-checked across Sports Mole, UniqueScores and FootballFinder.
+**Run it manually:** GitHub repo → **Actions** tab → **Update Chelsea data** →
+**Run workflow**. Locally: `node scripts/update-data.mjs` (add `--dry-run` to
+validate without writing).
 
-All data lives in [`js/data.js`](js/data.js) so it is easy to update by hand — or swap
-that file for a football API fetch later (the rendering code in `js/app.js` only reads
-`window.CHELSEA_DATA`).
+**Fallback:** if the API is down or returns invalid/stale data, the script
+exits with an error and leaves `js/data.js` untouched — the site keeps serving
+the last good snapshot, and the failed run shows in the Actions tab. The
+Desmond vs Aria deal text in `js/data.js` is preserved across updates.
+
+Initial snapshot verified **21 December 2026** (Europe/London), before Chelsea
+v Aston Villa (Mon 21 Dec, 20:00, Stamford Bridge): Chelsea 9th, 23 points
+from 15 games, form D-W-W-L-L — and the first auto-update run reproduced it
+exactly from the Premier League API.
 
 Tonight's prediction deal, sealed 18 Dec 2026: Desmond — Chelsea 4–2 Aston Villa,
 Jackson scoring against Chelsea. Aria — Chelsea 2–1, JP off the bench with the winner.
@@ -63,8 +77,12 @@ chelsea-match-centre/
 ├── index.html
 ├── css/style.css
 ├── js/
-│   ├── data.js   # fixtures, results, table snapshot (API-ready)
+│   ├── data.js   # fixtures, results, table (auto-updated daily)
 │   └── app.js    # rendering, countdown, prediction game
+├── scripts/
+│   └── update-data.mjs  # fetches + validates Premier League data
+├── .github/workflows/
+│   └── update-data.yml  # daily 06:00 UTC + manual Run workflow
 └── README.md
 ```
 
@@ -75,8 +93,8 @@ HTML5 · CSS3 (grid, custom properties, media queries) · vanilla JavaScript
 
 ## Roadmap
 
-- [ ] Live data from a football API instead of the dated snapshot
-- [ ] Settle predictions automatically when results land
+- [x] Live data via daily GitHub Actions update (Premier League Pulselive API)
+- [x] Settle predictions automatically when results land
 - [ ] Player stats / top scorers section
 - [ ] Dark mode toggle
 - [ ] Publish with GitHub Pages and add screenshots above
