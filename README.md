@@ -1,13 +1,16 @@
 # Chelsea Match Centre
 
-A clean HTML/CSS/JS fan project: Chelsea fixtures, recent results, a Premier League
-table snapshot, a next-match countdown, a form guide, and the **Desmond vs Aria
-prediction game** — pick a score, save it in your browser, and track bragging rights.
+A matchday-poster style HTML/CSS/JS fan project: a huge next-match hero with a
+live countdown, Chelsea fixtures and recent results, a Premier League table,
+the **Desmond vs Aria prediction game** — pick a score, save it in your
+browser, and track bragging rights — plus a **[Business Ideas](business-ideas.html)**
+page where Desmond and Aria collect business ideas to explore.
 
 > Unofficial fan project. Not affiliated with Chelsea FC. No club crests or photos —
 > text, CSS and SVG only.
 
 **Live demo:** https://dextrox007.github.io/chelsea-match-centre/
+**Business Ideas:** https://dextrox007.github.io/chelsea-match-centre/business-ideas.html
 
 ## Screenshots
 
@@ -16,13 +19,17 @@ _Placeholder — drop screenshots in `docs/` and link them here, e.g._
 
 ## Features
 
-- **Next match + live countdown** to kick-off
-- **Recent results** and **upcoming fixtures**
-- **League table snapshot** (Chelsea highlighted, Champions League and relegation zones marked)
+- **Matchday-poster design** — dark navy, floodlit hero, strong type, tasteful hover states, reduced-motion support
+- **Next match hero + live countdown tiles** (days / hours / mins / secs) to kick-off
 - **Form guide** (last five, newest first)
-- **Prediction game** — Desmond vs Aria, saved with `localStorage`;
-  exact score = 3 points, correct result = 1 point, settled when a result is added to the data
-- **Mobile responsive**, hover effects, Chelsea blue with emerald/copper accents
+- **Prediction face-off** — Desmond vs Aria, saved with `localStorage`;
+  exact score = 3 points, correct result = 1 point, settled automatically when a result lands
+- **Recent results** and **upcoming fixtures**
+- **League table** (Chelsea highlighted, Champions League and relegation zones marked;
+  extra columns hide on small screens so it fits a phone without sideways scrolling)
+- **[Business Ideas page](business-ideas.html)** — starter idea cards (pitch, why it
+  could work, first step) plus an add-your-own-idea form saved in `localStorage`, with delete
+- **Mobile responsive**, accessible contrast and focus states, Chelsea blue with emerald/copper accents
 
 ## Data & auto-update
 
@@ -74,10 +81,12 @@ Clone from VS Code instead: `Ctrl/Cmd + Shift + P` → **Git: Clone** → paste
 ```
 chelsea-match-centre/
 ├── index.html
+├── business-ideas.html   # Desmond & Aria business-idea brainstorming page
 ├── css/style.css
 ├── js/
-│   ├── data.js   # fixtures, results, table (auto-updated daily)
-│   └── app.js    # rendering, countdown, prediction game
+│   ├── data.js           # fixtures, results, table (auto-updated daily)
+│   ├── app.js            # rendering, countdown tiles, prediction game
+│   └── business-ideas.js # starter ideas + add/delete your own (localStorage)
 ├── scripts/
 │   └── update-data.mjs  # fetches + validates Premier League data
 ├── .github/workflows/

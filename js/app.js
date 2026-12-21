@@ -48,7 +48,7 @@
   var nm = DATA.nextMatch;
   $("nextMatch").innerHTML =
     '<p class="comp">' + nm.competition + "</p>" +
-    '<p class="versus">' + nm.home + ' <span>v</span> ' + nm.away + "</p>" +
+    '<p class="versus">' + nm.home + ' <span class="v">v</span> ' + nm.away + "</p>" +
     '<p class="meta">' + nm.kickoffLabel + " · " + nm.venue + "</p>";
 
   $("formGuide").innerHTML = formFor(DATA.results, "Chelsea").map(function (r) {
@@ -65,17 +65,26 @@
 
   $("tableBody").innerHTML = DATA.table.map(function (r) {
     var cls = r[1] === "Chelsea" ? ' class="chelsea"' : (r[0] >= 18 ? ' class="drop"' : (r[0] <= 4 ? ' class="ucl"' : ""));
-    return "<tr" + cls + "><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r.slice(2).join("</td><td>") + "</td></tr>";
+    var cells = r.slice(2).map(function (v, i) {
+      return "<td" + (i >= 1 && i <= 5 ? ' class="opt"' : "") + ">" + v + "</td>";
+    }).join("");
+    return "<tr" + cls + "><td>" + r[0] + "</td><td>" + r[1] + "</td>" + cells + "</tr>";
   }).join("");
 
   /* ---------- countdown ---------- */
   var kickoff = new Date(nm.kickoffISO).getTime();
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
   function tick() {
     var diff = kickoff - Date.now();
-    if (diff <= 0) { $("countdown").textContent = "Kick-off time — come on Chelsea!"; return; }
-    var d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24,
-        m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
-    $("countdown").textContent = "Kick-off in " + (d ? d + "d " : "") + h + "h " + m + "m " + s + "s";
+    if (diff <= 0) {
+      $("cdD").textContent = $("cdH").textContent = $("cdM").textContent = $("cdS").textContent = "00";
+      $("kickoffNote").textContent = "Kick-off time — come on Chelsea!";
+      return;
+    }
+    $("cdD").textContent = pad(Math.floor(diff / 864e5));
+    $("cdH").textContent = pad(Math.floor(diff / 36e5) % 24);
+    $("cdM").textContent = pad(Math.floor(diff / 6e4) % 60);
+    $("cdS").textContent = pad(Math.floor(diff / 1e3) % 60);
   }
   tick(); setInterval(tick, 1000);
 
@@ -104,11 +113,21 @@
       return "<li><strong>" + p.player + "</strong> · " + label + " · " + p.home + "–" + p.away +
         (pts === null ? ' <span class="pill pending">pending</span>' : ' <span class="pill">' + pts + " pts</span>") + "</li>";
     }).join("") || '<li class="hint">No predictions saved yet. Tonight: Desmond 4–2, Aria 2–1 — save yours.</li>';
-    $("tally").innerHTML = "<span>Desmond <strong>" + totals.Desmond + "</strong></span>" +
-      "<span>Aria <strong>" + totals.Aria + "</strong></span>" +
-      "<span>" + (totals.Desmond === totals.Aria ? "Level — bragging rights up for grabs" :
-        (totals.Desmond > totals.Aria ? "Desmond leads" : "Aria leads")) + "</span>";
+    var verdict = totals.Desmond === totals.Aria ? "Level — bragging rights up for grabs" :
+      (totals.Desmond > totals.Aria ? "Desmond leads" : "Aria leads");
+    function fighter(name, pts, other) {
+      return '<div class="fighter' + (pts > other ? " leading" : "") + '"><span class="name">' + name +
+        '</span><span class="pts">' + pts + ' <small>pts</small></span></div>';
+    }
+    $("tally").innerHTML = fighter("Desmond", totals.Desmond, totals.Aria) +
+      '<div class="mid">' + verdict + "</div>" + fighter("Aria", totals.Aria, totals.Desmond);
   }
+  function syncScoreLabels() {
+    var f = matchById(select.value);
+    if (f) { $("homeLabel").textContent = f.home; $("awayLabel").textContent = f.away; }
+  }
+  select.addEventListener("change", syncScoreLabels);
+  syncScoreLabels();
   $("predictionForm").addEventListener("submit", function (e) {
     e.preventDefault();
     savePrediction(window.localStorage, {

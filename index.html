@@ -3,74 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chelsea Match Centre</title>
-<meta name="description" content="Chelsea fixtures, results, league table and the Desmond vs Aria prediction game.">
+<title>Chelsea Match Centre — fixtures, table &amp; predictions</title>
+<meta name="description" content="Chelsea fixtures, results, the Premier League table and the Desmond vs Aria prediction game. Updated daily.">
+<meta name="theme-color" content="#04122e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23034694'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23ffd9b8' stroke-width='5'/%3E%3Ctext x='50' y='63' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav" aria-label="Site">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="brand-ball" aria-hidden="true">C</span> Chelsea Match Centre</a>
+    <div class="nav-links">
+      <a href="index.html" aria-current="page">Match Centre</a>
+      <a href="business-ideas.html">Business Ideas</a>
+    </div>
+  </div>
+</nav>
+
 <header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Stamford Bridge &middot; Premier League 2026/27</p>
+  <div class="floodlight fl-left" aria-hidden="true"></div>
+  <div class="floodlight fl-right" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow">Stamford Bridge &middot; Premier League 2026/27 &middot; Matchday</p>
     <h1>Chelsea <span>Match Centre</span></h1>
     <p class="sub">Fixtures, results, the table — and the prediction game that decides bragging rights.</p>
     <p class="stamp" id="dataStamp"></p>
+
+    <section class="poster" aria-labelledby="nextTitle">
+      <h2 id="nextTitle" class="poster-label">Next match</h2>
+      <div id="nextMatch"></div>
+      <div class="countdown" id="countdown" role="timer" aria-label="Countdown to kick-off">
+        <div class="tile"><strong id="cdD">–</strong><span>Days</span></div>
+        <div class="tile"><strong id="cdH">–</strong><span>Hours</span></div>
+        <div class="tile"><strong id="cdM">–</strong><span>Mins</span></div>
+        <div class="tile"><strong id="cdS">–</strong><span>Secs</span></div>
+      </div>
+      <p class="kickoff-note" id="kickoffNote">Until kick-off</p>
+      <div class="form-row"><span>Chelsea form <small>(newest first)</small></span><span id="formGuide" class="form"></span></div>
+    </section>
   </div>
 </header>
 
-<main class="wrap grid">
-  <section class="card next" aria-labelledby="nextTitle">
-    <h2 id="nextTitle">Next match</h2>
-    <div id="nextMatch"></div>
-    <div class="countdown" id="countdown" aria-live="polite"></div>
-    <div class="form-row"><span>Form (newest first)</span><span id="formGuide" class="form"></span></div>
-  </section>
-
-  <section class="card predict" aria-labelledby="predictTitle">
-    <h2 id="predictTitle">Desmond vs Aria — predictions</h2>
+<main class="wrap grid" id="main">
+  <section class="card predict wide" aria-labelledby="predictTitle">
+    <div class="card-head">
+      <h2 id="predictTitle">Desmond <span class="vs">vs</span> Aria</h2>
+      <p class="card-sub">The prediction game. Exact score = 3 points, correct result = 1 point. Bragging rights are forever.</p>
+    </div>
+    <div class="faceoff" id="tally" aria-live="polite"></div>
     <p class="deal" id="dealText"></p>
     <form id="predictionForm">
-      <label>Your name
+      <label>Player
         <select id="player"><option>Desmond</option><option>Aria</option></select>
       </label>
       <label>Match
         <select id="matchSelect"></select>
       </label>
       <div class="score-inputs">
-        <label>Chelsea <input id="homeScore" type="number" min="0" max="15" value="2" required></label>
-        <span>–</span>
-        <label><span id="awayLabel">Away</span> <input id="awayScore" type="number" min="0" max="15" value="1" required></label>
+        <label><span id="homeLabel">Chelsea</span> <input id="homeScore" type="number" min="0" max="15" value="2" required inputmode="numeric"></label>
+        <span class="dash" aria-hidden="true">–</span>
+        <label><span id="awayLabel">Away</span> <input id="awayScore" type="number" min="0" max="15" value="1" required inputmode="numeric"></label>
       </div>
       <button type="submit">Save prediction</button>
     </form>
-    <div class="tally" id="tally"></div>
     <ul class="saved" id="savedList"></ul>
-    <p class="hint">Saved in your browser (localStorage). Scoring: exact score = 3 pts, correct result = 1 pt — settled once a result is added to <code>js/data.js</code>.</p>
+    <p class="hint">Predictions save in your browser and settle automatically when a result lands in the daily data update.</p>
   </section>
 
   <section class="card" aria-labelledby="resultsTitle">
-    <h2 id="resultsTitle">Recent results</h2>
+    <div class="card-head"><h2 id="resultsTitle">Recent results</h2><p class="card-sub">How the Blues have been getting on.</p></div>
     <ul class="matches" id="resultsList"></ul>
   </section>
 
   <section class="card" aria-labelledby="fixturesTitle">
-    <h2 id="fixturesTitle">Upcoming fixtures</h2>
+    <div class="card-head"><h2 id="fixturesTitle">Upcoming fixtures</h2><p class="card-sub">Dates for the diary. Plan around them.</p></div>
     <ul class="matches" id="fixturesList"></ul>
   </section>
 
   <section class="card wide" aria-labelledby="tableTitle">
-    <h2 id="tableTitle">League table</h2>
+    <div class="card-head"><h2 id="tableTitle">League table</h2><p class="card-sub">Chelsea highlighted. Blue edge = Champions League places, red edge = relegation zone.</p></div>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead>
+        <thead><tr><th>#</th><th>Team</th><th>P</th><th class="opt">W</th><th class="opt">D</th><th class="opt">L</th><th class="opt">GF</th><th class="opt">GA</th><th>GD</th><th>Pts</th></tr></thead>
         <tbody id="tableBody"></tbody>
       </table>
     </div>
+  </section>
+
+  <section class="card wide ideas-teaser" aria-labelledby="ideasTitle">
+    <div>
+      <h2 id="ideasTitle">Business Ideas</h2>
+      <p class="card-sub">Where Desmond and Aria collect business ideas worth exploring — pitches, why they could work, and the first step. Add your own.</p>
+    </div>
+    <a class="button-link" href="business-ideas.html">Explore the ideas →</a>
   </section>
 </main>
 
 <footer class="wrap foot">
   <p>Unofficial fan project by Desmond. Not affiliated with Chelsea FC. No crests or photos — text, CSS and SVG only.</p>
   <p id="sourceLine"></p>
+  <p><a href="business-ideas.html">Business Ideas</a> · <a href="https://github.com/Dextrox007/chelsea-match-centre">Source on GitHub</a></p>
 </footer>
 
 <script src="js/data.js"></script>
