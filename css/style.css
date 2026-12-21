@@ -170,3 +170,34 @@ td:last-child{font-weight:850}
 .news .tag.out{background:rgba(255,107,94,.14);color:var(--red);border:1px solid rgba(255,107,94,.5)}
 .news strong{display:block}
 .news p{margin:.15em 0 0;color:var(--muted);font-size:.93rem}
+
+/* polish pass 2026-12-21: phone-first visitor experience */
+section[id],h2[id]{scroll-margin-top:84px}
+.nav-links{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap}
+@media (max-width:760px){
+  .wrap{padding:0 14px}
+  .nav-in{flex-wrap:nowrap;padding-top:9px;padding-bottom:9px}
+  .brand{font-size:.92rem;flex:none}
+  .brand-ball{width:30px;height:30px}
+  .nav-links a{padding:7px 10px;font-size:.9rem}
+  .nav-links a[aria-current="page"]{display:none}
+  .hero{padding:28px 0 20px}
+  .eyebrow{font-size:.66rem;letter-spacing:.13em}
+  h1{font-size:clamp(2.15rem,11vw,3rem)}
+  .sub{font-size:.98rem}
+  .poster{margin-top:20px;padding:20px 14px 16px;border-radius:20px}
+  .versus{font-size:clamp(1.55rem,8vw,2.2rem)}
+  .countdown{gap:7px;margin-top:16px}
+  .tile{padding:10px 2px 8px;border-radius:11px}
+  .grid{gap:14px;padding:18px 14px 6px}
+  .card{padding:18px 16px;border-radius:16px}
+  .card:hover{transform:none}
+  h2{font-size:1.28rem}
+  .fighter .pts{font-size:2rem}
+  .saved li{flex-wrap:wrap}
+  table{font-size:.92rem}
+  th,td{padding:8px 6px}
+  .news li,.scorers li,.matches li{padding:10px 4px}
+}
