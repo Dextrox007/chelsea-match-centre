@@ -89,11 +89,11 @@ select:focus,input:focus,textarea:focus{border-color:var(--blue-bright)}
 .score-inputs{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;text-align:center}
 .score-inputs input{font-size:1.5rem;font-weight:850;text-align:center;padding:10px}
 .dash{font-size:1.6rem;font-weight:900;color:var(--copper);padding-bottom:12px}
-button,.button-link{background:linear-gradient(135deg,var(--blue-bright),var(--blue));color:#fff;border:0;border-radius:12px;
+button{background:linear-gradient(135deg,var(--blue-bright),var(--blue));color:#fff;border:0;border-radius:12px;
   padding:14px 20px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;
   transition:transform .15s,filter .15s}
 button{grid-column:1/-1}
-button:hover,.button-link:hover{filter:brightness(1.14);transform:translateY(-1px);color:#fff}
+button:hover{filter:brightness(1.14);transform:translateY(-1px);color:#fff}
 .saved,.matches{list-style:none;margin:14px 0 0;padding:0}
 .saved li,.matches li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 8px;
   border-bottom:1px solid var(--line);border-radius:8px;transition:background .15s}
@@ -117,45 +117,20 @@ tr.ucl td:first-child{box-shadow:inset 4px 0 0 var(--blue-bright)}
 tr.drop td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 td:last-child{font-weight:850}
 
-.ideas-teaser{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
-  background:linear-gradient(120deg,rgba(18,196,141,.18),var(--card) 55%)}
 .foot{color:var(--muted);padding:26px 18px 40px;font-size:.9rem;text-align:center}
 
-/* business ideas page */
-.page-hero{padding:48px 0 8px;text-align:center;position:relative}
-.page-hero h1{font-size:clamp(2.3rem,6.5vw,4rem)}
-.idea-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:24px 18px 8px}
-.idea-card{display:flex;flex-direction:column;gap:8px}
-.idea-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.cat{text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:850;color:var(--cream)}
-.status{background:rgba(18,196,141,.18);color:#7debc4;border:1px solid rgba(18,196,141,.45);
-  border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:800;white-space:nowrap}
-.status.mine{background:rgba(224,154,95,.16);color:var(--cream);border-color:rgba(224,154,95,.5)}
-.idea-card h3{margin:0;font-size:1.22rem}
-.idea-card p{margin:0;color:var(--sky)}
-.idea-card .why{color:var(--muted);font-size:.94rem}
-.idea-card .first{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:.94rem}
-.idea-card .first strong{color:var(--emerald)}
-.delete-idea{grid-column:auto;align-self:flex-start;background:transparent;border:1px solid var(--line);color:var(--muted);
-  padding:7px 13px;font-size:.85rem}
-.delete-idea:hover{color:#fff;border-color:var(--red);filter:none}
-.add-idea{max-width:760px;margin:8px auto 0}
-.add-idea form{grid-template-columns:1fr 1fr}
-.add-idea .full{grid-column:1/-1}
-.empty{color:var(--muted);text-align:center;padding:8px 0 2px}
 
 @media (max-width:760px){
   .grid{grid-template-columns:1fr}
   .hero{padding:36px 0 26px}
   .poster{padding:22px 16px 18px}
-  form,.add-idea form{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
   .faceoff{grid-template-columns:1fr 1fr}
   .faceoff .mid{grid-column:1/-1;order:3;max-width:none}
   th.opt,td.opt{display:none}
-  .ideas-teaser{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .card:hover,button:hover,.button-link:hover{transform:none}
+  .card:hover,button:hover{transform:none}
 }
