@@ -1,22 +1,31 @@
 /* Chelsea Match Centre — data snapshot.
    Auto-updated daily by GitHub Actions (scripts/update-data.mjs) from the
    Premier League Pulselive API (English Premier League Season 2026/2027).
-   Last updated 21 December 2026, Europe/London. Do not edit by hand — edit the script. */
+   Last updated 22 December 2026, Europe/London. Do not edit by hand — edit the script. */
 window.CHELSEA_DATA = {
-  "updated": "21 December 2026",
-  "sourceNote": "Auto-updated 21 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
+  "updated": "22 December 2026",
+  "sourceNote": "Auto-updated 22 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
   "nextMatch": {
-    "id": "2026-12-21-chelsea-aston-villa",
-    "fixtureId": 129077,
-    "competition": "Premier League · Matchday 16",
-    "home": "Chelsea",
-    "away": "Aston Villa",
-    "venue": "Stamford Bridge",
-    "kickoffISO": "2026-12-21T20:00:00.000Z",
-    "kickoffLabel": "Mon 21 Dec 2026 · 20:00 UK"
+    "id": "2026-12-27-coventry-city-chelsea",
+    "fixtureId": 129084,
+    "competition": "Premier League · Matchday 17",
+    "home": "Coventry City",
+    "away": "Chelsea",
+    "venue": "Coventry Building Society Arena",
+    "kickoffISO": "2026-12-27T14:00:00.000Z",
+    "kickoffLabel": "Sun 27 Dec 2026 · 14:00 UK"
   },
-  "deal": "Tonight's deal, sealed 18 Dec: Desmond says Chelsea 4–2 Aston Villa, Jackson scoring against Chelsea. Aria says Chelsea 2–1, JP off the bench with the winner. Closest wins if neither is exact; those scorers are the tiebreakers.",
+  "deal": "Settled 21 Dec: Chelsea 0–2 Aston Villa. Desmond said 4–2 with Jackson scoring; Aria said 2–1 with JP off the bench for the winner. Neither tiebreaker landed — Jackson didn't score and JP's bench goal was disallowed — but Aria was closest (three goals out to Desmond's four), so the bragging rights are hers. Points stay 0–0: neither called the result. Next up: Coventry away, 27 Dec.",
   "results": [
+    {
+      "id": "2026-12-21-chelsea-aston-villa",
+      "date": "21 Dec 2026",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "homeScore": 0,
+      "awayScore": 2,
+      "competition": "Premier League"
+    },
     {
       "id": "2026-12-12-manchester-city-chelsea",
       "date": "12 Dec 2026",
@@ -52,27 +61,9 @@ window.CHELSEA_DATA = {
       "homeScore": 3,
       "awayScore": 2,
       "competition": "Premier League"
-    },
-    {
-      "id": "2026-11-21-chelsea-leeds-united",
-      "date": "21 Nov 2026",
-      "home": "Chelsea",
-      "away": "Leeds United",
-      "homeScore": 1,
-      "awayScore": 4,
-      "competition": "Premier League"
     }
   ],
   "fixtures": [
-    {
-      "fixtureId": 129077,
-      "id": "2026-12-21-chelsea-aston-villa",
-      "date": "21 Dec 2026 · 20:00",
-      "home": "Chelsea",
-      "away": "Aston Villa",
-      "venue": "Stamford Bridge",
-      "competition": "Premier League"
-    },
     {
       "fixtureId": 129084,
       "id": "2026-12-27-coventry-city-chelsea",
@@ -107,6 +98,15 @@ window.CHELSEA_DATA = {
       "home": "Crystal Palace",
       "away": "Chelsea",
       "venue": "Selhurst Park",
+      "competition": "Premier League"
+    },
+    {
+      "fixtureId": 129126,
+      "id": "2027-01-16-chelsea-sunderland",
+      "date": "16 Jan 2027 · 15:00",
+      "home": "Chelsea",
+      "away": "Sunderland",
+      "venue": "Stamford Bridge",
       "competition": "Premier League"
     }
   ],
@@ -164,27 +164,32 @@ window.CHELSEA_DATA = {
     {
       "player": "João Pedro",
       "status": "doubt",
-      "note": "Back in training after two months out with a thigh injury; Alonso optimistic, assessed before Villa, unlikely to start."
+      "note": "Back from two months out — first appearance since Everton on 17 Oct came off the bench against Villa, goal disallowed; Alonso easing his match fitness back little by little."
+    },
+    {
+      "player": "Cole Palmer",
+      "status": "doubt",
+      "note": "Benched against Villa after a cold and missed training sessions during the week; watch whether he starts at Coventry."
     },
     {
       "player": "Moisés Caicedo",
       "status": "fit",
-      "note": "Clean bill of health after a knock at Manchester City; fine for Monday."
+      "note": "Started against Villa after the knock at Manchester City; no fresh concern reported."
     },
     {
       "player": "Emmanuel Emegha",
       "status": "out",
-      "note": "Hamstring injury suffered at Manchester City; unavailable, expected to miss a few weeks."
+      "note": "Hamstring injury suffered at Manchester City; expected to miss a few weeks."
     },
     {
       "player": "Reece James",
       "status": "out",
-      "note": "Knee injury; remains unavailable."
+      "note": "Still working back from injury; Alonso said Christmas period or after it."
     },
     {
       "player": "Jorrel Hato",
       "status": "out",
-      "note": "Back problem; unavailable."
+      "note": "Back problem; Alonso said Christmas period or after it."
     },
     {
       "player": "Aaron Anselmino",
@@ -193,8 +198,8 @@ window.CHELSEA_DATA = {
     }
   ],
   "teamNewsMeta": {
-    "checked": "21 December 2026",
-    "source": "chelseafc.com match preview"
+    "checked": "22 December 2026",
+    "source": "chelseafc.com Alonso reaction and team news"
   },
   "table": [
     [
@@ -271,6 +276,18 @@ window.CHELSEA_DATA = {
     ],
     [
       7,
+      "Aston Villa",
+      16,
+      6,
+      7,
+      3,
+      29,
+      23,
+      6,
+      25
+    ],
+    [
+      8,
       "Newcastle United",
       16,
       7,
@@ -282,7 +299,7 @@ window.CHELSEA_DATA = {
       25
     ],
     [
-      8,
+      9,
       "Hull City",
       16,
       6,
@@ -294,19 +311,19 @@ window.CHELSEA_DATA = {
       24
     ],
     [
-      9,
+      10,
       "Chelsea",
-      15,
+      16,
       7,
       2,
-      6,
+      7,
       30,
-      27,
-      3,
+      29,
+      1,
       23
     ],
     [
-      10,
+      11,
       "Bournemouth",
       16,
       6,
@@ -316,18 +333,6 @@ window.CHELSEA_DATA = {
       22,
       0,
       23
-    ],
-    [
-      11,
-      "Aston Villa",
-      15,
-      5,
-      7,
-      3,
-      27,
-      23,
-      4,
-      22
     ],
     [
       12,

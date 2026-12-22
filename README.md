@@ -65,9 +65,11 @@ v Aston Villa (Mon 21 Dec, 20:00, Stamford Bridge): Chelsea 9th, 23 points
 from 15 games, form D-W-W-L-L — and the first auto-update run reproduced it
 exactly from the Premier League API.
 
-Tonight's prediction deal, sealed 18 Dec 2026: Desmond — Chelsea 4–2 Aston Villa,
-Jackson scoring against Chelsea. Aria — Chelsea 2–1, JP off the bench with the winner.
-Closest wins if neither is exact; those scorers are the tiebreakers.
+Prediction deal sealed 18 Dec 2026, settled 21 Dec: Chelsea 0–2 Aston Villa.
+Desmond said 4–2 with Jackson scoring; Aria said 2–1 with JP off the bench
+for the winner. Neither tiebreaker landed, but Aria was closest (three goals
+out to Desmond's four), so the bragging rights are hers. Points stay 0–0 —
+neither called the result. Next: Coventry City away, 27 Dec 2026, 14:00.
 
 ## Run it
 

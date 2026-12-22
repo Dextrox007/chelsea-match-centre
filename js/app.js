@@ -192,7 +192,7 @@
       var label = f ? f.home + " v " + f.away : p.matchId;
       return "<li><strong>" + p.player + "</strong> · " + label + " · " + p.home + "–" + p.away +
         (pts === null ? ' <span class="pill pending">pending</span>' : ' <span class="pill">' + pts + " pts</span>") + "</li>";
-    }).join("") || '<li class="hint">No predictions saved yet. Tonight: Desmond 4–2, Aria 2–1 — save yours.</li>';
+    }).join("") || '<li class="hint">No predictions saved yet — pick the next match above and save yours.</li>';
     var verdict = totals.Desmond === totals.Aria ? "Level — bragging rights up for grabs" :
       (totals.Desmond > totals.Aria ? "Desmond leads" : "Aria leads");
     function fighter(name, pts, other) {
