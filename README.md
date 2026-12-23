@@ -16,9 +16,8 @@ browser, and track bragging rights.
 
 The 1200×630 share-preview image used by the Open Graph / Twitter card tags, so
 the live link unfurls with a proper matchday poster. (Design image, not a
-screenshot. A PNG version lives in `docs/og-image.png` for platforms that don't
-render SVG previews — upload it to `assets/` on GitHub and point the `og:image`
-tags at it if needed.)
+screenshot. The tags point at `assets/og-image.png`, rendered from the SVG
+source, because WhatsApp and Facebook can ignore SVG previews.)
 
 ## Features
 
@@ -92,9 +91,8 @@ Clone from VS Code instead: `Ctrl/Cmd + Shift + P` → **Git: Clone** → paste
 chelsea-match-centre/
 ├── index.html            # Open Graph / Twitter share tags included
 ├── assets/
-│   └── og-image.svg      # 1200×630 share-preview image
-├── docs/
-│   └── og-image.png      # PNG share card (manual upload for SVG-averse platforms)
+│   ├── og-image.svg      # 1200×630 share-preview design source
+│   └── og-image.png      # rendered PNG the preview tags point at
 ├── css/style.css
 ├── js/
 │   ├── data.js           # fixtures, results, scorers, team news, table (auto-updated daily)
