@@ -201,3 +201,16 @@ section[id],h2[id]{scroll-margin-top:84px}
   th,td{padding:8px 6px}
   .news li,.scorers li,.matches li{padding:10px 4px}
 }
+
+/* transfer rumours + official tag */
+.news .tag.official,.rumours .tag.official{background:rgba(47,140,255,.2);color:var(--sky);border:1px solid rgba(47,140,255,.6)}
+.rumours{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.rumours li{display:flex;gap:12px;padding:11px 8px;border-bottom:1px solid var(--line);border-radius:8px;align-items:flex-start}
+.rumours li:hover{background:rgba(47,140,255,.1)}
+.rumours .tag{flex:none;text-transform:uppercase;letter-spacing:.1em;font-size:.68rem;font-weight:900;padding:4px 10px;border-radius:999px;margin-top:2px}
+.rumours .tag.rumour{background:rgba(224,154,95,.16);color:var(--copper);border:1px solid rgba(224,154,95,.55)}
+.rumours .tag.reported{background:rgba(18,196,141,.18);color:var(--emerald);border:1px solid rgba(18,196,141,.5)}
+.rumours strong{display:block}.rumours strong .dir{color:var(--sky);font-weight:650}
+.rumours p{margin:.15em 0 0;color:var(--muted);font-size:.93rem}
+.rumours p.src{font-size:.82rem;color:var(--sky)}
+@media (max-width:760px){.rumours{grid-template-columns:1fr}}

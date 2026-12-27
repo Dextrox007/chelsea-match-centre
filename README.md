@@ -28,7 +28,8 @@ source, because WhatsApp and Facebook can ignore SVG previews.)
   and falls back gracefully (the feed is CORS-restricted to premierleague.com, so
   on GitHub Pages the score lands with the next data update)
 - **Top scorers** — Chelsea's leading Premier League goalscorers, refreshed by the daily update
-- **Team news** — fit / doubt / out list, curated and date-stamped with its source
+- **Team news** — fit / doubt / out list, curated and date-stamped with its source, plus latest official chelseafc.com headlines picked up by the updater; the page warns if editorial content is over 48 hours old
+- **Transfer rumours** — reported links labelled rumour / reported / official, each with date, source and link; only "official" is confirmed by Chelsea
 - **Share preview** — Open Graph + Twitter card tags with a 1200×630 matchday share image
 - **Form guide** (last five, newest first)
 - **Prediction face-off** — Desmond vs Aria, saved with `localStorage`;
@@ -40,7 +41,7 @@ source, because WhatsApp and Facebook can ignore SVG previews.)
 
 ## Data & auto-update
 
-`js/data.js` is refreshed **automatically every day at 06:00 UTC** by GitHub
+`js/data.js` is refreshed **automatically every two hours** by GitHub
 Actions ([`.github/workflows/update-data.yml`](.github/workflows/update-data.yml)),
 which runs [`scripts/update-data.mjs`](scripts/update-data.mjs). The script
 fetches Chelsea's recent results, upcoming fixtures, top scorers and the Premier League
@@ -56,8 +57,14 @@ validate without writing).
 
 **Fallback:** if the API is down or returns invalid/stale data, the script
 exits with an error and leaves `js/data.js` untouched — the site keeps serving
-the last good snapshot, and the failed run shows in the Actions tab. The
-Desmond vs Aria deal text in `js/data.js` is preserved across updates.
+the last good snapshot, and the failed run shows in the Actions tab. Editorial content — the Desmond vs Aria deal, team news and transfer
+rumours — lives in `scripts/editorial.json` and is merged fresh on every
+run, so stale text is never carried forward silently. Each editorial block
+carries a `checkedISO` stamp; the page flags anything over 48 hours old.
+The updater also scans chelseafc.com's men's news listing for official
+team-news / line-up / fitness / contract headlines (Chelsea publish no RSS
+feed; this is best-effort and never blocks the data update). This is
+near-real-time (two-hourly), not instant.
 
 Initial snapshot verified **21 December 2026** (Europe/London), before Chelsea
 v Aston Villa (Mon 21 Dec, 20:00, Stamford Bridge): Chelsea 9th, 23 points
@@ -68,7 +75,10 @@ Prediction deal sealed 18 Dec 2026, settled 21 Dec: Chelsea 0–2 Aston Villa.
 Desmond said 4–2 with Jackson scoring; Aria said 2–1 with JP off the bench
 for the winner. Neither tiebreaker landed, but Aria was closest (three goals
 out to Desmond's four), so the bragging rights are hers. Points stay 0–0 —
-neither called the result. Next: Coventry City away, 27 Dec 2026, 14:00.
+neither called the result. Coventry deal, 27 Dec 2026: Desmond Coventry 2–4 Chelsea (João Pedro twice,
+Lacroix's first Chelsea goal, Palmer one; Estêvão off the bench to score or
+assist) vs Aria Coventry 1–3 Chelsea (João Pedro, Palmer, Rogers). Closest
+wins; side stakes on Lacroix scoring / Aria's exact 3–1.
 
 ## Run it
 
@@ -98,7 +108,8 @@ chelsea-match-centre/
 │   ├── data.js           # fixtures, results, scorers, team news, table (auto-updated daily)
 │   └── app.js            # rendering, countdown/live mode, prediction game
 ├── scripts/
-│   └── update-data.mjs  # fetches + validates Premier League data
+│   ├── update-data.mjs  # fetches + validates Premier League data, merges editorial.json
+│   └── editorial.json   # deal, team news, transfer rumours (checkedISO-stamped)
 ├── .github/workflows/
 │   └── update-data.yml  # daily 06:00 UTC + manual Run workflow
 └── README.md

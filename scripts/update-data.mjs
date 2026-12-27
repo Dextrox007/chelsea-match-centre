@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Chelsea Match Centre — daily data updater.
+ * Chelsea Match Centre — data updater (runs several times a day).
  *
  * Fetches Chelsea's recent results, upcoming fixtures and the Premier League
  * table from the Premier League's public Pulselive API (the same JSON the
@@ -18,6 +18,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_PATH = path.join(ROOT, "js", "data.js");
+const EDITORIAL_PATH = path.join(ROOT, "scripts", "editorial.json");
 const DRY_RUN = process.argv.includes("--dry-run");
 
 const BASE = "https://footballapi.pulselive.com/football";
@@ -164,6 +165,36 @@ async function fetchTopScorers(compSeasonId) {
   return scorers;
 }
 
+/* Best-effort: latest official Chelsea headlines (team news / line-ups /
+ * fitness / contracts) scraped from chelseafc.com's men's news listing.
+ * Chelsea publish no RSS feed, so this is a light HTML scan; any failure
+ * keeps the previous headlines and never blocks the data update. */
+async function fetchOfficialHeadlines() {
+  const res = await fetch("https://www.chelseafc.com/en/news/latest-mens-news", {
+    headers: { "User-Agent": "chelsea-match-centre-updater (GitHub Actions)" },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} from chelseafc.com`);
+  const html = await res.text();
+  const seen = new Set();
+  const out = [];
+  const re = /\/en\/news\/article\/([a-z0-9-]+)/g;
+  let m;
+  while ((m = re.exec(html)) && out.length < 4) {
+    const slug = m[1].replace(/-+$/, "");
+    const url = "https://www.chelseafc.com/en/news/article/" + slug;
+    if (seen.has(url)) continue;
+    seen.add(url);
+    if (/line-up|team-news|fitness|injur|contract|signs|return|update/.test(slug)) {
+      const title = slug.replace(/-\d{6}$/, "").replace(/-/g, " ")
+        .replace(/^./, (c) => c.toUpperCase());
+      out.push({ title, url });
+    }
+  }
+  if (!out.length) throw new Error("No matching official headlines found");
+  return out;
+}
+
 async function main() {
   const now = new Date();
 
@@ -199,35 +230,50 @@ async function main() {
     fail(`Latest result is in the future: ${results[0].home} v ${results[0].away} on ${results[0].date}`);
   }
 
-  // Preserve the Desmond vs Aria deal text from the existing snapshot.
-  let deal = "";
+  // Editorial content (deal, team news, transfer rumours) lives in
+  // scripts/editorial.json — the single source of truth, edited when
+  // official news lands. The updater merges it fresh on every run, so
+  // stale text is never carried forward silently; checkedISO stamps let
+  // the page warn when editorial content ages past 48 hours.
   let existing = "";
+  try { existing = await readFile(DATA_PATH, "utf8"); } catch { /* first run */ }
+  let editorial = null;
   try {
-    existing = await readFile(DATA_PATH, "utf8");
-    const m = existing.match(/"?deal"?\s*:\s*("(?:[^"\\]|\\.)*")/);
-    if (m) deal = JSON.parse(m[1]);
-  } catch { /* first run: no existing file */ }
+    editorial = JSON.parse(await readFile(EDITORIAL_PATH, "utf8"));
+  } catch (err) {
+    console.log(`editorial.json unreadable (${err.message}); preserving previous editorial.`);
+  }
+  let deal = editorial?.deal || "";
+  let teamNews = editorial?.teamNews || [];
+  let teamNewsMeta = editorial?.teamNewsMeta || null;
+  let rumours = editorial?.rumours || [];
+  let rumoursMeta = editorial?.rumoursMeta || null;
+  if (!deal || !teamNews.length || !rumours.length) {
+    // Fallback: preserve from the existing snapshot rather than blanking.
+    const grab = (key, open, close) => {
+      const m = existing.match(new RegExp(`"${key}":\\s*(\\${open}[\\s\\S]*?\\n  \\${close})`));
+      try { return m ? JSON.parse(m[1]) : null; } catch { return null; }
+    };
+    if (!deal) { const m = existing.match(/"?deal"?\s*:\s*("(?:[^"\\]|\\.)*")/); if (m) deal = JSON.parse(m[1]); }
+    if (!teamNews.length) teamNews = grab("teamNews", "[", "]") || [];
+    if (!teamNewsMeta) teamNewsMeta = grab("teamNewsMeta", "{", "}");
+    if (!rumours.length) rumours = grab("rumours", "[", "]") || [];
+    if (!rumoursMeta) rumoursMeta = grab("rumoursMeta", "{", "}");
+  }
+  rumours.forEach((r, i) => {
+    if (!r.player || !r.source || !r.date || !["rumour", "reported", "official"].includes(r.status)) {
+      fail(`Rumour ${i} missing player/source/date or bad status`);
+    }
+  });
 
-  // Team news is curated by hand (no reliable API): preserve it verbatim
-  // across updates, like the deal text. Edit js/data.js teamNews/teamNewsMeta
-  // (or seed below on first run) and the daily job carries it forward.
-  let teamNews = [];
-  let teamNewsMeta = null;
-  const tnMatch = existing.match(/"teamNews":\s*(\[[\s\S]*?\n  \])/);
-  const tnMetaMatch = existing.match(/"teamNewsMeta":\s*(\{[\s\S]*?\n  \})/);
-  try { if (tnMatch) teamNews = JSON.parse(tnMatch[1]); } catch { teamNews = []; }
-  try { if (tnMetaMatch) teamNewsMeta = JSON.parse(tnMetaMatch[1]); } catch { teamNewsMeta = null; }
-  if (!teamNews.length) {
-    // Seed verified 21 Dec 2026 (Chelsea official site match preview).
-    teamNews = [
-      { player: "João Pedro", status: "doubt", note: "Back in training after two months out with a thigh injury; Alonso optimistic, assessed before Villa, unlikely to start." },
-      { player: "Moisés Caicedo", status: "fit", note: "Clean bill of health after a knock at Manchester City; fine for Monday." },
-      { player: "Emmanuel Emegha", status: "out", note: "Hamstring injury suffered at Manchester City; unavailable, expected to miss a few weeks." },
-      { player: "Reece James", status: "out", note: "Knee injury; remains unavailable." },
-      { player: "Jorrel Hato", status: "out", note: "Back problem; unavailable." },
-      { player: "Aaron Anselmino", status: "out", note: "Thigh injury; unavailable." },
-    ];
-    teamNewsMeta = { checked: "21 December 2026", source: "chelseafc.com match preview" };
+  // Official headlines: best effort, preserve previous on failure.
+  let officialHeadlines = [];
+  try {
+    officialHeadlines = await fetchOfficialHeadlines();
+  } catch (err) {
+    console.log(`Official headlines fetch failed (${err.message}); preserving previous.`);
+    const m = existing.match(/"officialHeadlines":\s*(\[[\s\S]*?\n  \])/);
+    try { if (m) officialHeadlines = JSON.parse(m[1]); } catch { officialHeadlines = []; }
   }
 
   // Top scorers: best effort — if the stats endpoint fails, keep the
@@ -261,6 +307,7 @@ async function main() {
 
   const data = {
     updated,
+    updatedISO: now.toISOString(),
     sourceNote: `Auto-updated ${updated} from the Premier League (Pulselive) API, ${seasonLabel}.`,
     nextMatch: {
       id: next.id,
@@ -278,11 +325,14 @@ async function main() {
     topScorers,
     teamNews,
     teamNewsMeta,
+    rumours,
+    rumoursMeta,
+    officialHeadlines,
     table,
   };
 
   const header = `/* Chelsea Match Centre — data snapshot.
-   Auto-updated daily by GitHub Actions (scripts/update-data.mjs) from the
+   Auto-updated through the day by GitHub Actions (scripts/update-data.mjs) from the
    Premier League Pulselive API (${seasonLabel}).
    Last updated ${updated}, Europe/London. Do not edit by hand — edit the script. */\n`;
   const body = `${header}window.CHELSEA_DATA = ${JSON.stringify(data, null, 2)};\n`;
@@ -291,7 +341,8 @@ async function main() {
   const stripStamps = (s) => s
     .replace(/Last updated [^\n]*/g, "")
     .replace(/"updated": "[^"]*"/g, "")
-    .replace(/"sourceNote": "[^"]*"/g, "");
+    .replace(/"sourceNote": "[^"]*"/g, "")
+    .replace(/"updatedISO": "[^"]*"/g, "");
   if (existing && stripStamps(existing) === stripStamps(body)) {
     console.log("No material change — js/data.js left untouched.");
     return;

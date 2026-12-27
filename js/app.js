@@ -96,15 +96,45 @@
       "<small>goals</small></span></li>";
   }).join("") || '<li class="hint">Scorer data lands with the next daily update.</li>';
   $("scorersNote").textContent = scorers.length
-    ? "Premier League goals this season, via the daily data update (" + DATA.updated + ")." : "";
+    ? "Premier League goals this season, via the data update (" + DATA.updated + ")." : "";
 
   var news = DATA.teamNews || [];
   $("newsList").innerHTML = news.map(function (n) {
     return '<li><span class="tag ' + n.status + '">' + n.status + "</span><div><strong>" + n.player +
       "</strong><p>" + n.note + "</p></div></li>";
   }).join("") || '<li class="hint">No team news recorded right now.</li>';
-  $("newsNote").textContent = DATA.teamNewsMeta
-    ? "Checked " + DATA.teamNewsMeta.checked + " · Source: " + DATA.teamNewsMeta.source : "";
+  function freshness(meta, label) {
+    if (!meta) return "";
+    var txt = "Checked " + meta.checked + (meta.source ? " · Source: " + meta.source : "");
+    if (meta.checkedISO) {
+      var ageH = (Date.now() - new Date(meta.checkedISO).getTime()) / 36e5;
+      if (ageH > 48) txt += " · ⚠ " + label + " may be stale — last checked over 48 hours ago.";
+      else if (ageH > 24) txt += " · Checked over a day ago — treat with care until the next update.";
+    }
+    return txt;
+  }
+  $("newsNote").textContent = freshness(DATA.teamNewsMeta, "Team news");
+  if (DATA.teamNewsMeta && DATA.teamNewsMeta.sourceUrl) {
+    $("newsNote").innerHTML += ' · <a href="' + DATA.teamNewsMeta.sourceUrl + '" rel="noopener">Official source</a>';
+  }
+  if (DATA.officialHeadlines && DATA.officialHeadlines.length) {
+    $("newsList").innerHTML += DATA.officialHeadlines.map(function (h) {
+      return '<li><span class="tag official">official</span><div><strong><a href="' + h.url + '" rel="noopener">' +
+        h.title + "</a></strong><p>Latest from chelseafc.com, picked up by the data update.</p></div></li>";
+    }).join("");
+  }
+
+  /* ---------- transfer rumours ---------- */
+  var rumours = DATA.rumours || [];
+  var dirLabel = { in: "linked in", out: "linked out", stay: "staying" };
+  $("rumoursList").innerHTML = rumours.map(function (r) {
+    return '<li><span class="tag ' + r.status + '">' + r.status + '</span><div><strong>' + r.player +
+      ' <small class="dir">' + (dirLabel[r.direction] || r.direction) + " · " + r.club + "</small></strong><p>" + r.note +
+      '</p><p class="src">' + r.date + " · " + r.source +
+      (r.url ? ' · <a href="' + r.url + '" rel="noopener">Read</a>' : "") + "</p></div></li>";
+  }).join("") || '<li class="hint">No rumours recorded right now.</li>';
+  $("rumoursNote").textContent = (DATA.rumoursMeta ? DATA.rumoursMeta.note + " " : "") +
+    freshness(DATA.rumoursMeta, "Rumours");
 
   /* ---------- countdown / live match mode ---------- */
   var kickoff = new Date(nm.kickoffISO).getTime();
@@ -164,7 +194,7 @@
     poster.classList.remove("is-live");
     $("liveBox").hidden = true;
     $("nextTitle").textContent = "Latest match";
-    $("kickoffNote").textContent = "Full time — result and next fixture land with the daily data update (06:00 UTC).";
+    $("kickoffNote").textContent = "Full time — result and next fixture land with the next data update.";
   }
   tick(); setInterval(tick, 1000);
 
