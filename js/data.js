@@ -4,7 +4,7 @@
    Last updated 27 December 2026, Europe/London. Do not edit by hand — edit the script. */
 window.CHELSEA_DATA = {
   "updated": "27 December 2026",
-  "updatedISO": "2026-12-27T16:12:05.769Z",
+  "updatedISO": "2026-12-27T18:56:54.190Z",
   "sourceNote": "Auto-updated 27 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
   "nextMatch": {
     "id": "2026-12-30-ipswich-town-chelsea",
@@ -303,6 +303,10 @@ window.CHELSEA_DATA = {
   },
   "officialHeadlines": [
     {
+      "title": "Xabi alonso on joao pedro fitness after hat trick heroics at coventry",
+      "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-on-joao-pedro-fitness-after-hat-trick-heroics-at-coventry"
+    },
+    {
       "title": "Xabi alonso on how blues will benefit from joao pedros return",
       "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-on-how-blues-will-benefit-from-joao-pedros-return"
     },
@@ -463,13 +467,13 @@ window.CHELSEA_DATA = {
     [
       13,
       "Nottingham Forest",
-      16,
+      17,
       4,
       6,
-      6,
+      7,
       17,
-      21,
-      -4,
+      23,
+      -6,
       18
     ],
     [
@@ -510,6 +514,18 @@ window.CHELSEA_DATA = {
     ],
     [
       17,
+      "Manchester United",
+      17,
+      3,
+      5,
+      9,
+      23,
+      35,
+      -12,
+      14
+    ],
+    [
+      18,
       "Fulham",
       17,
       2,
@@ -521,7 +537,7 @@ window.CHELSEA_DATA = {
       13
     ],
     [
-      18,
+      19,
       "Ipswich Town",
       17,
       3,
@@ -533,7 +549,7 @@ window.CHELSEA_DATA = {
       13
     ],
     [
-      19,
+      20,
       "Crystal Palace",
       16,
       3,
@@ -543,18 +559,6 @@ window.CHELSEA_DATA = {
       38,
       -16,
       12
-    ],
-    [
-      20,
-      "Manchester United",
-      16,
-      2,
-      5,
-      9,
-      21,
-      35,
-      -14,
-      11
     ]
   ]
 };
