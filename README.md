@@ -75,10 +75,11 @@ Prediction deal sealed 18 Dec 2026, settled 21 Dec: Chelsea 0–2 Aston Villa.
 Desmond said 4–2 with Jackson scoring; Aria said 2–1 with JP off the bench
 for the winner. Neither tiebreaker landed, but Aria was closest (three goals
 out to Desmond's four), so the bragging rights are hers. Points stay 0–0 —
-neither called the result. Coventry deal, 27 Dec 2026: Desmond Coventry 2–4 Chelsea (João Pedro twice,
-Lacroix's first Chelsea goal, Palmer one; Estêvão off the bench to score or
-assist) vs Aria Coventry 1–3 Chelsea (João Pedro, Palmer, Rogers). Closest
-wins; side stakes on Lacroix scoring / Aria's exact 3–1.
+neither called the result. Coventry deal settled 27 Dec 2026: Coventry 1–3 Chelsea (João Pedro
+hat-trick 7'/56'/62'; Mason-Clark 76'). Aria called 1–3 exactly for
+3 points; Desmond called 2–4, correct result for 1 point. Points:
+Aria 3, Desmond 1. Bragging rights Aria's; Desmond owes a full-volume
+"Blue is the Colour" voice note. Next: Ipswich Town away, 30 Dec, 20:15.
 
 ## Run it
 

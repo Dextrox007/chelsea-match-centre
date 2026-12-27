@@ -4,20 +4,29 @@
    Last updated 27 December 2026, Europe/London. Do not edit by hand — edit the script. */
 window.CHELSEA_DATA = {
   "updated": "27 December 2026",
-  "updatedISO": "2026-12-27T13:36:55.404Z",
+  "updatedISO": "2026-12-27T16:12:05.769Z",
   "sourceNote": "Auto-updated 27 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
   "nextMatch": {
-    "id": "2026-12-27-coventry-city-chelsea",
-    "fixtureId": 129084,
-    "competition": "Premier League · Matchday 17",
-    "home": "Coventry City",
+    "id": "2026-12-30-ipswich-town-chelsea",
+    "fixtureId": 129099,
+    "competition": "Premier League · Matchday 18",
+    "home": "Ipswich Town",
     "away": "Chelsea",
-    "venue": "Coventry Building Society Arena",
-    "kickoffISO": "2026-12-27T14:00:00.000Z",
-    "kickoffLabel": "Sun 27 Dec 2026 · 14:00 UK"
+    "venue": "Portman Road",
+    "kickoffISO": "2026-12-30T20:15:00.000Z",
+    "kickoffLabel": "Wed 30 Dec 2026 · 20:15 UK"
   },
-  "deal": "Coventry away, 27 Dec — deal on. Desmond: Coventry 2–4 Chelsea (João Pedro twice, Lacroix's first Chelsea goal, Palmer one; Estêvão off the bench to score or assist). Aria: Coventry 1–3 Chelsea (João Pedro, Palmer, Rogers). Closest score wins the bragging rights; points stand 0–0 after Villa. Side stakes: if Lacroix scores, Desmond gets a celebration photo in blue and a voice note; if Aria's 3–1 lands, Desmond sings Blue is the Colour at full volume on a voice note.",
+  "deal": "Settled 27 Dec: Coventry 1–3 Chelsea. João Pedro hat-trick (7', 56', 62'); Mason-Clark 76'. Aria called Coventry 1–3 exactly (Palmer and Rogers assisted instead of scoring) for 3 points. Desmond called 2–4 (João Pedro brace, Lacroix, Palmer) — correct result, 1 point. Points: Aria 3, Desmond 1. Bragging rights are Aria's, and Desmond owes a full-volume “Blue is the Colour” voice note. Next up: Ipswich Town away, 30 Dec, 20:15.",
   "results": [
+    {
+      "id": "2026-12-27-coventry-city-chelsea",
+      "date": "27 Dec 2026",
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "homeScore": 1,
+      "awayScore": 3,
+      "competition": "Premier League"
+    },
     {
       "id": "2026-12-21-chelsea-aston-villa",
       "date": "21 Dec 2026",
@@ -53,27 +62,9 @@ window.CHELSEA_DATA = {
       "homeScore": 2,
       "awayScore": 1,
       "competition": "Premier League"
-    },
-    {
-      "id": "2026-11-27-nottingham-forest-chelsea",
-      "date": "27 Nov 2026",
-      "home": "Nottingham Forest",
-      "away": "Chelsea",
-      "homeScore": 3,
-      "awayScore": 2,
-      "competition": "Premier League"
     }
   ],
   "fixtures": [
-    {
-      "fixtureId": 129084,
-      "id": "2026-12-27-coventry-city-chelsea",
-      "date": "27 Dec 2026 · 14:00",
-      "home": "Coventry City",
-      "away": "Chelsea",
-      "venue": "Coventry Building Society Arena",
-      "competition": "Premier League"
-    },
     {
       "fixtureId": 129099,
       "id": "2026-12-30-ipswich-town-chelsea",
@@ -109,20 +100,29 @@ window.CHELSEA_DATA = {
       "away": "Sunderland",
       "venue": "Stamford Bridge",
       "competition": "Premier League"
+    },
+    {
+      "fixtureId": 129139,
+      "id": "2027-01-25-leeds-united-chelsea",
+      "date": "25 Jan 2027 · 20:00",
+      "home": "Leeds United",
+      "away": "Chelsea",
+      "venue": "Elland Road",
+      "competition": "Premier League"
     }
   ],
   "topScorers": [
     {
       "rank": 1,
-      "name": "Morgan Rogers",
-      "position": "Midfielder",
-      "goals": 6
+      "name": "João Pedro",
+      "position": "Forward",
+      "goals": 8
     },
     {
       "rank": 2,
-      "name": "João Pedro",
-      "position": "Forward",
-      "goals": 5
+      "name": "Morgan Rogers",
+      "position": "Midfielder",
+      "goals": 6
     },
     {
       "rank": 3,
@@ -163,29 +163,29 @@ window.CHELSEA_DATA = {
   ],
   "teamNews": [
     {
-      "player": "Confirmed XI v Coventry",
+      "player": "Coventry result",
       "status": "fit",
-      "note": "Martinez; Gusto, Acheampong, Lacroix, Chavarria; Henderson, Caicedo (c); Neto, Palmer, Rogers; João Pedro. Subs: Penders, Fofana, Barco, Lavia, Watson, Quenda, Estêvão, Gittens, Welbeck."
+      "note": "Coventry 1–3 Chelsea. João Pedro hat-trick (7', 56', 62'); Mason-Clark 76'. XI was Martinez; Gusto, Acheampong, Lacroix, Chavarria; Henderson, Caicedo (c); Neto, Palmer, Rogers; João Pedro."
     },
     {
       "player": "João Pedro",
-      "status": "fit",
-      "note": "Starts for the first time since October after his bench return against Villa."
+      "status": "doubt",
+      "note": "Hat-trick at Coventry, then went off at 66' for Welbeck after an injury flag. Severity not yet confirmed — awaiting official update before Ipswich."
     },
     {
       "player": "Cole Palmer",
       "status": "fit",
-      "note": "Back in the XI after illness restricted him to the bench against Villa."
+      "note": "Started at Coventry after illness and assisted João Pedro."
     },
     {
       "player": "Maxence Lacroix",
       "status": "fit",
-      "note": "Fully fit and returns to central defence for the first time in two months."
+      "note": "Returned at Coventry after two months out."
     },
     {
       "player": "Levi Colwill",
-      "status": "out",
-      "note": "Suspended for Coventry after his fifth yellow card against Villa."
+      "status": "doubt",
+      "note": "Missed Coventry through suspension (fifth yellow v Villa); that ban is now served."
     },
     {
       "player": "Emmanuel Emegha",
@@ -209,9 +209,9 @@ window.CHELSEA_DATA = {
     }
   ],
   "teamNewsMeta": {
-    "checked": "27 December 2026, 13:35 GMT",
-    "checkedISO": "2026-12-27T13:35:00Z",
-    "source": "chelseafc.com confirmed line-up and Alonso fitness update",
+    "checked": "27 December 2026, 16:12 GMT",
+    "checkedISO": "2026-12-27T16:12:00Z",
+    "source": "Coventry result and chelseafc.com confirmed line-up",
     "sourceUrl": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-coventry-city-271226"
   },
   "rumours": [
@@ -402,6 +402,18 @@ window.CHELSEA_DATA = {
     ],
     [
       8,
+      "Chelsea",
+      17,
+      8,
+      2,
+      7,
+      33,
+      30,
+      3,
+      26
+    ],
+    [
+      9,
       "Hull City",
       17,
       6,
@@ -413,7 +425,7 @@ window.CHELSEA_DATA = {
       25
     ],
     [
-      9,
+      10,
       "Newcastle United",
       17,
       7,
@@ -423,18 +435,6 @@ window.CHELSEA_DATA = {
       23,
       3,
       25
-    ],
-    [
-      10,
-      "Chelsea",
-      16,
-      7,
-      2,
-      7,
-      30,
-      29,
-      1,
-      23
     ],
     [
       11,
@@ -499,13 +499,13 @@ window.CHELSEA_DATA = {
     [
       16,
       "Coventry City",
-      16,
+      17,
       5,
       1,
-      10,
-      17,
-      34,
-      -17,
+      11,
+      18,
+      37,
+      -19,
       16
     ],
     [

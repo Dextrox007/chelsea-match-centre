@@ -1,30 +1,30 @@
 {
-  "deal": "Coventry away, 27 Dec — deal on. Desmond: Coventry 2–4 Chelsea (João Pedro twice, Lacroix's first Chelsea goal, Palmer one; Estêvão off the bench to score or assist). Aria: Coventry 1–3 Chelsea (João Pedro, Palmer, Rogers). Closest score wins the bragging rights; points stand 0–0 after Villa. Side stakes: if Lacroix scores, Desmond gets a celebration photo in blue and a voice note; if Aria's 3–1 lands, Desmond sings Blue is the Colour at full volume on a voice note.",
+  "deal": "Settled 27 Dec: Coventry 1–3 Chelsea. João Pedro hat-trick (7', 56', 62'); Mason-Clark 76'. Aria called Coventry 1–3 exactly (Palmer and Rogers assisted instead of scoring) for 3 points. Desmond called 2–4 (João Pedro brace, Lacroix, Palmer) — correct result, 1 point. Points: Aria 3, Desmond 1. Bragging rights are Aria's, and Desmond owes a full-volume “Blue is the Colour” voice note. Next up: Ipswich Town away, 30 Dec, 20:15.",
   "teamNews": [
     {
-      "player": "Confirmed XI v Coventry",
+      "player": "Coventry result",
       "status": "fit",
-      "note": "Martinez; Gusto, Acheampong, Lacroix, Chavarria; Henderson, Caicedo (c); Neto, Palmer, Rogers; João Pedro. Subs: Penders, Fofana, Barco, Lavia, Watson, Quenda, Estêvão, Gittens, Welbeck."
+      "note": "Coventry 1–3 Chelsea. João Pedro hat-trick (7', 56', 62'); Mason-Clark 76'. XI was Martinez; Gusto, Acheampong, Lacroix, Chavarria; Henderson, Caicedo (c); Neto, Palmer, Rogers; João Pedro."
     },
     {
       "player": "João Pedro",
-      "status": "fit",
-      "note": "Starts for the first time since October after his bench return against Villa."
+      "status": "doubt",
+      "note": "Hat-trick at Coventry, then went off at 66' for Welbeck after an injury flag. Severity not yet confirmed — awaiting official update before Ipswich."
     },
     {
       "player": "Cole Palmer",
       "status": "fit",
-      "note": "Back in the XI after illness restricted him to the bench against Villa."
+      "note": "Started at Coventry after illness and assisted João Pedro."
     },
     {
       "player": "Maxence Lacroix",
       "status": "fit",
-      "note": "Fully fit and returns to central defence for the first time in two months."
+      "note": "Returned at Coventry after two months out."
     },
     {
       "player": "Levi Colwill",
-      "status": "out",
-      "note": "Suspended for Coventry after his fifth yellow card against Villa."
+      "status": "doubt",
+      "note": "Missed Coventry through suspension (fifth yellow v Villa); that ban is now served."
     },
     {
       "player": "Emmanuel Emegha",
@@ -48,9 +48,9 @@
     }
   ],
   "teamNewsMeta": {
-    "checked": "27 December 2026, 13:35 GMT",
-    "checkedISO": "2026-12-27T13:35:00Z",
-    "source": "chelseafc.com confirmed line-up and Alonso fitness update",
+    "checked": "27 December 2026, 16:12 GMT",
+    "checkedISO": "2026-12-27T16:12:00Z",
+    "source": "Coventry result and chelseafc.com confirmed line-up",
     "sourceUrl": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-coventry-city-271226"
   },
   "rumours": [
