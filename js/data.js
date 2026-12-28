@@ -1,11 +1,11 @@
 /* Chelsea Match Centre — data snapshot.
    Auto-updated through the day by GitHub Actions (scripts/update-data.mjs) from the
    Premier League Pulselive API (English Premier League Season 2026/2027).
-   Last updated 27 December 2026, Europe/London. Do not edit by hand — edit the script. */
+   Last updated 28 December 2026, Europe/London. Do not edit by hand — edit the script. */
 window.CHELSEA_DATA = {
-  "updated": "27 December 2026",
-  "updatedISO": "2026-12-27T18:56:54.190Z",
-  "sourceNote": "Auto-updated 27 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
+  "updated": "28 December 2026",
+  "updatedISO": "2026-12-28T00:00:22.363Z",
+  "sourceNote": "Auto-updated 28 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
   "nextMatch": {
     "id": "2026-12-30-ipswich-town-chelsea",
     "fixtureId": 129099,
@@ -323,14 +323,14 @@ window.CHELSEA_DATA = {
     [
       1,
       "Arsenal",
-      16,
+      17,
       11,
-      4,
+      5,
       1,
-      28,
+      29,
+      15,
       14,
-      14,
-      37
+      38
     ],
     [
       2,
@@ -538,6 +538,18 @@ window.CHELSEA_DATA = {
     ],
     [
       19,
+      "Crystal Palace",
+      17,
+      3,
+      4,
+      10,
+      23,
+      39,
+      -16,
+      13
+    ],
+    [
+      20,
       "Ipswich Town",
       17,
       3,
@@ -547,18 +559,6 @@ window.CHELSEA_DATA = {
       35,
       -17,
       13
-    ],
-    [
-      20,
-      "Crystal Palace",
-      16,
-      3,
-      3,
-      10,
-      22,
-      38,
-      -16,
-      12
     ]
   ]
 };
