@@ -4,7 +4,7 @@
    Last updated 28 December 2026, Europe/London. Do not edit by hand — edit the script. */
 window.CHELSEA_DATA = {
   "updated": "28 December 2026",
-  "updatedISO": "2026-12-28T00:00:22.363Z",
+  "updatedISO": "2026-12-28T19:13:25.898Z",
   "sourceNote": "Auto-updated 28 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
   "nextMatch": {
     "id": "2026-12-30-ipswich-town-chelsea",
@@ -305,18 +305,6 @@ window.CHELSEA_DATA = {
     {
       "title": "Xabi alonso on joao pedro fitness after hat trick heroics at coventry",
       "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-on-joao-pedro-fitness-after-hat-trick-heroics-at-coventry"
-    },
-    {
-      "title": "Xabi alonso on how blues will benefit from joao pedros return",
-      "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-on-how-blues-will-benefit-from-joao-pedros-return"
-    },
-    {
-      "title": "Confirmed chelsea line up vs coventry city",
-      "url": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-coventry-city-271226"
-    },
-    {
-      "title": "Alonso updates on lacroix and emegha fitness ahead of coventry",
-      "url": "https://www.chelseafc.com/en/news/article/alonso-updates-on-lacroix-and-emegha-fitness-ahead-of-coventry"
     }
   ],
   "table": [
