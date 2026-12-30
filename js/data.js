@@ -4,7 +4,7 @@
    Last updated 30 December 2026, Europe/London. Do not edit by hand — edit the script. */
 window.CHELSEA_DATA = {
   "updated": "30 December 2026",
-  "updatedISO": "2026-12-30T02:46:49.071Z",
+  "updatedISO": "2026-12-30T19:43:13.925Z",
   "sourceNote": "Auto-updated 30 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
   "nextMatch": {
     "id": "2026-12-30-ipswich-town-chelsea",
@@ -302,6 +302,10 @@ window.CHELSEA_DATA = {
     "note": "Rumours are reported links, not confirmed deals. Only items labelled official are confirmed by Chelsea. Chelsea are reported to expect a quiet January, prioritising summer for main targets (Sky Sports News / The Athletic reporting, 23–27 Dec)."
   },
   "officialHeadlines": [
+    {
+      "title": "Confirmed chelsea line up vs ipswich town",
+      "url": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-ipswich-town-301226"
+    },
     {
       "title": "Xabi alonso updates on marco palestra reece james and jorrel hato",
       "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato"
