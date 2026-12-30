@@ -1,11 +1,11 @@
 /* Chelsea Match Centre — data snapshot.
    Auto-updated through the day by GitHub Actions (scripts/update-data.mjs) from the
    Premier League Pulselive API (English Premier League Season 2026/2027).
-   Last updated 28 December 2026, Europe/London. Do not edit by hand — edit the script. */
+   Last updated 30 December 2026, Europe/London. Do not edit by hand — edit the script. */
 window.CHELSEA_DATA = {
-  "updated": "28 December 2026",
-  "updatedISO": "2026-12-28T19:13:25.898Z",
-  "sourceNote": "Auto-updated 28 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
+  "updated": "30 December 2026",
+  "updatedISO": "2026-12-30T02:46:49.071Z",
+  "sourceNote": "Auto-updated 30 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
   "nextMatch": {
     "id": "2026-12-30-ipswich-town-chelsea",
     "fixtureId": 129099,
@@ -303,8 +303,8 @@ window.CHELSEA_DATA = {
   },
   "officialHeadlines": [
     {
-      "title": "Xabi alonso on joao pedro fitness after hat trick heroics at coventry",
-      "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-on-joao-pedro-fitness-after-hat-trick-heroics-at-coventry"
+      "title": "Xabi alonso updates on marco palestra reece james and jorrel hato",
+      "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato"
     }
   ],
   "table": [
@@ -323,29 +323,41 @@ window.CHELSEA_DATA = {
     [
       2,
       "Manchester City",
-      17,
+      18,
       10,
-      4,
+      5,
       3,
       34,
       22,
       12,
-      34
+      35
     ],
     [
       3,
       "Brighton & Hove Albion",
-      17,
+      18,
       10,
-      3,
       4,
-      36,
-      11,
+      4,
+      37,
+      12,
       25,
-      33
+      34
     ],
     [
       4,
+      "Leeds United",
+      18,
+      8,
+      6,
+      4,
+      27,
+      14,
+      13,
+      30
+    ],
+    [
+      5,
       "Liverpool",
       17,
       8,
@@ -357,7 +369,7 @@ window.CHELSEA_DATA = {
       30
     ],
     [
-      5,
+      6,
       "Aston Villa",
       17,
       7,
@@ -367,18 +379,6 @@ window.CHELSEA_DATA = {
       23,
       8,
       28
-    ],
-    [
-      6,
-      "Leeds United",
-      17,
-      7,
-      6,
-      4,
-      22,
-      14,
-      8,
-      27
     ],
     [
       7,
@@ -406,18 +406,6 @@ window.CHELSEA_DATA = {
     ],
     [
       9,
-      "Hull City",
-      17,
-      6,
-      7,
-      4,
-      23,
-      17,
-      6,
-      25
-    ],
-    [
-      10,
       "Newcastle United",
       17,
       7,
@@ -429,16 +417,28 @@ window.CHELSEA_DATA = {
       25
     ],
     [
+      10,
+      "Hull City",
+      18,
+      6,
+      7,
+      5,
+      23,
+      22,
+      1,
+      25
+    ],
+    [
       11,
       "Tottenham Hotspur",
-      17,
-      6,
-      5,
-      6,
       18,
-      17,
+      6,
+      6,
+      6,
+      19,
+      18,
       1,
-      23
+      24
     ],
     [
       12,
@@ -454,6 +454,18 @@ window.CHELSEA_DATA = {
     ],
     [
       13,
+      "Everton",
+      18,
+      4,
+      7,
+      7,
+      18,
+      25,
+      -7,
+      19
+    ],
+    [
+      14,
       "Nottingham Forest",
       17,
       4,
@@ -462,18 +474,6 @@ window.CHELSEA_DATA = {
       17,
       23,
       -6,
-      18
-    ],
-    [
-      14,
-      "Everton",
-      17,
-      4,
-      6,
-      7,
-      18,
-      25,
-      -7,
       18
     ],
     [
