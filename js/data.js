@@ -4,7 +4,7 @@
    Last updated 31 December 2026, Europe/London. Do not edit by hand — edit the script. */
 window.CHELSEA_DATA = {
   "updated": "31 December 2026",
-  "updatedISO": "2026-12-31T01:07:56.386Z",
+  "updatedISO": "2026-12-31T09:35:29.016Z",
   "sourceNote": "Auto-updated 31 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
   "nextMatch": {
     "id": "2027-01-03-chelsea-newcastle-united",
@@ -305,10 +305,6 @@ window.CHELSEA_DATA = {
     {
       "title": "Confirmed chelsea line up vs ipswich town",
       "url": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-ipswich-town-301226"
-    },
-    {
-      "title": "Xabi alonso updates on marco palestra reece james and jorrel hato",
-      "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-updates-on-marco-palestra-reece-james-and-jorrel-hato"
     }
   ],
   "table": [
