@@ -1,23 +1,32 @@
 /* Chelsea Match Centre — data snapshot.
    Auto-updated through the day by GitHub Actions (scripts/update-data.mjs) from the
    Premier League Pulselive API (English Premier League Season 2026/2027).
-   Last updated 30 December 2026, Europe/London. Do not edit by hand — edit the script. */
+   Last updated 31 December 2026, Europe/London. Do not edit by hand — edit the script. */
 window.CHELSEA_DATA = {
-  "updated": "30 December 2026",
-  "updatedISO": "2026-12-30T19:43:13.925Z",
-  "sourceNote": "Auto-updated 30 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
+  "updated": "31 December 2026",
+  "updatedISO": "2026-12-31T01:07:56.386Z",
+  "sourceNote": "Auto-updated 31 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
   "nextMatch": {
-    "id": "2026-12-30-ipswich-town-chelsea",
-    "fixtureId": 129099,
-    "competition": "Premier League · Matchday 18",
-    "home": "Ipswich Town",
-    "away": "Chelsea",
-    "venue": "Portman Road",
-    "kickoffISO": "2026-12-30T20:15:00.000Z",
-    "kickoffLabel": "Wed 30 Dec 2026 · 20:15 UK"
+    "id": "2027-01-03-chelsea-newcastle-united",
+    "fixtureId": 129107,
+    "competition": "Premier League · Matchday 19",
+    "home": "Chelsea",
+    "away": "Newcastle United",
+    "venue": "Stamford Bridge",
+    "kickoffISO": "2027-01-03T14:00:00.000Z",
+    "kickoffLabel": "Sun 3 Jan 2027 · 14:00 UK"
   },
   "deal": "Settled 27 Dec: Coventry 1–3 Chelsea. João Pedro hat-trick (7', 56', 62'); Mason-Clark 76'. Aria called Coventry 1–3 exactly (Palmer and Rogers assisted instead of scoring) for 3 points. Desmond called 2–4 (João Pedro brace, Lacroix, Palmer) — correct result, 1 point. Points: Aria 3, Desmond 1. Bragging rights are Aria's, and Desmond owes a full-volume “Blue is the Colour” voice note. Next up: Ipswich Town away, 30 Dec, 20:15.",
   "results": [
+    {
+      "id": "2026-12-30-ipswich-town-chelsea",
+      "date": "30 Dec 2026",
+      "home": "Ipswich Town",
+      "away": "Chelsea",
+      "homeScore": 0,
+      "awayScore": 4,
+      "competition": "Premier League"
+    },
     {
       "id": "2026-12-27-coventry-city-chelsea",
       "date": "27 Dec 2026",
@@ -53,27 +62,9 @@ window.CHELSEA_DATA = {
       "homeScore": 3,
       "awayScore": 0,
       "competition": "Premier League"
-    },
-    {
-      "id": "2026-12-02-chelsea-crystal-palace",
-      "date": "2 Dec 2026",
-      "home": "Chelsea",
-      "away": "Crystal Palace",
-      "homeScore": 2,
-      "awayScore": 1,
-      "competition": "Premier League"
     }
   ],
   "fixtures": [
-    {
-      "fixtureId": 129099,
-      "id": "2026-12-30-ipswich-town-chelsea",
-      "date": "30 Dec 2026 · 20:15",
-      "home": "Ipswich Town",
-      "away": "Chelsea",
-      "venue": "Portman Road",
-      "competition": "Premier League"
-    },
     {
       "fixtureId": 129107,
       "id": "2027-01-03-chelsea-newcastle-united",
@@ -109,6 +100,15 @@ window.CHELSEA_DATA = {
       "away": "Chelsea",
       "venue": "Elland Road",
       "competition": "Premier League"
+    },
+    {
+      "fixtureId": 129146,
+      "id": "2027-01-30-chelsea-nottingham-forest",
+      "date": "30 Jan 2027 · 17:30",
+      "home": "Chelsea",
+      "away": "Nottingham Forest",
+      "venue": "Stamford Bridge",
+      "competition": "Premier League"
     }
   ],
   "topScorers": [
@@ -116,13 +116,13 @@ window.CHELSEA_DATA = {
       "rank": 1,
       "name": "João Pedro",
       "position": "Forward",
-      "goals": 8
+      "goals": 9
     },
     {
       "rank": 2,
       "name": "Morgan Rogers",
       "position": "Midfielder",
-      "goals": 6
+      "goals": 7
     },
     {
       "rank": 3,
@@ -138,26 +138,26 @@ window.CHELSEA_DATA = {
     },
     {
       "rank": 5,
+      "name": "Moisés Caicedo",
+      "position": "Midfielder",
+      "goals": 3
+    },
+    {
+      "rank": 5,
       "name": "Pedro Neto",
       "position": "Forward",
       "goals": 3
     },
     {
-      "rank": 6,
+      "rank": 7,
       "name": "Estêvão",
       "position": "Forward",
       "goals": 2
     },
     {
-      "rank": 6,
+      "rank": 7,
       "name": "Levi Colwill",
       "position": "Defender",
-      "goals": 2
-    },
-    {
-      "rank": 6,
-      "name": "Jordan Henderson",
-      "position": "Midfielder",
       "goals": 2
     }
   ],
@@ -315,14 +315,14 @@ window.CHELSEA_DATA = {
     [
       1,
       "Arsenal",
-      17,
-      11,
+      18,
+      12,
       5,
       1,
-      29,
+      31,
+      16,
       15,
-      14,
-      38
+      41
     ],
     [
       2,
@@ -350,6 +350,18 @@ window.CHELSEA_DATA = {
     ],
     [
       4,
+      "Liverpool",
+      18,
+      9,
+      6,
+      3,
+      29,
+      19,
+      10,
+      33
+    ],
+    [
+      5,
       "Leeds United",
       18,
       8,
@@ -361,67 +373,67 @@ window.CHELSEA_DATA = {
       30
     ],
     [
-      5,
-      "Liverpool",
-      17,
-      8,
       6,
-      3,
-      24,
-      17,
-      7,
-      30
-    ],
-    [
-      6,
-      "Aston Villa",
-      17,
-      7,
-      7,
-      3,
-      31,
-      23,
-      8,
-      28
-    ],
-    [
-      7,
       "Brentford",
-      17,
-      6,
+      18,
+      7,
       8,
       3,
-      29,
-      17,
-      12,
-      26
+      32,
+      18,
+      14,
+      29
     ],
     [
-      8,
+      7,
       "Chelsea",
-      17,
-      8,
+      18,
+      9,
       2,
       7,
-      33,
+      37,
       30,
-      3,
-      26
+      7,
+      29
+    ],
+    [
+      8,
+      "Aston Villa",
+      18,
+      7,
+      7,
+      4,
+      33,
+      28,
+      5,
+      28
     ],
     [
       9,
       "Newcastle United",
-      17,
+      18,
       7,
-      4,
+      5,
       6,
-      26,
-      23,
+      28,
+      25,
       3,
-      25
+      26
     ],
     [
       10,
+      "Bournemouth",
+      18,
+      7,
+      5,
+      6,
+      24,
+      23,
+      1,
+      26
+    ],
+    [
+      11,
       "Hull City",
       18,
       6,
@@ -433,7 +445,7 @@ window.CHELSEA_DATA = {
       25
     ],
     [
-      11,
+      12,
       "Tottenham Hotspur",
       18,
       6,
@@ -445,19 +457,19 @@ window.CHELSEA_DATA = {
       24
     ],
     [
-      12,
-      "Bournemouth",
-      17,
-      6,
-      5,
-      6,
-      22,
-      23,
-      -1,
-      23
+      13,
+      "Nottingham Forest",
+      18,
+      4,
+      7,
+      7,
+      19,
+      25,
+      -6,
+      19
     ],
     [
-      13,
+      14,
       "Everton",
       18,
       4,
@@ -469,87 +481,75 @@ window.CHELSEA_DATA = {
       19
     ],
     [
-      14,
-      "Nottingham Forest",
-      17,
-      4,
-      6,
-      7,
-      17,
-      23,
-      -6,
-      18
-    ],
-    [
       15,
-      "Sunderland",
-      17,
+      "Manchester United",
+      18,
       4,
       5,
-      8,
-      16,
+      9,
       25,
-      -9,
+      35,
+      -10,
       17
     ],
     [
       16,
-      "Coventry City",
-      17,
-      5,
-      1,
-      11,
+      "Sunderland",
       18,
-      37,
-      -19,
-      16
+      4,
+      5,
+      9,
+      16,
+      27,
+      -11,
+      17
     ],
     [
       17,
-      "Manchester United",
-      17,
-      3,
+      "Coventry City",
+      18,
       5,
-      9,
-      23,
-      35,
-      -12,
-      14
+      1,
+      12,
+      19,
+      40,
+      -21,
+      16
     ],
     [
       18,
       "Fulham",
-      17,
+      18,
       2,
       7,
-      8,
-      15,
-      27,
-      -12,
+      9,
+      16,
+      29,
+      -13,
       13
     ],
     [
       19,
       "Crystal Palace",
-      17,
+      18,
       3,
       4,
-      10,
+      11,
       23,
-      39,
-      -16,
+      41,
+      -18,
       13
     ],
     [
       20,
       "Ipswich Town",
-      17,
+      18,
       3,
       4,
-      10,
+      11,
       18,
-      35,
-      -17,
+      39,
+      -21,
       13
     ]
   ]
