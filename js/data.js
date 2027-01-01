@@ -1,11 +1,11 @@
 /* Chelsea Match Centre — data snapshot.
    Auto-updated through the day by GitHub Actions (scripts/update-data.mjs) from the
    Premier League Pulselive API (English Premier League Season 2026/2027).
-   Last updated 31 December 2026, Europe/London. Do not edit by hand — edit the script. */
+   Last updated 1 January 2027, Europe/London. Do not edit by hand — edit the script. */
 window.CHELSEA_DATA = {
-  "updated": "31 December 2026",
-  "updatedISO": "2026-12-31T09:35:29.016Z",
-  "sourceNote": "Auto-updated 31 December 2026 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
+  "updated": "1 January 2027",
+  "updatedISO": "2027-01-01T23:51:38.460Z",
+  "sourceNote": "Auto-updated 1 January 2027 from the Premier League (Pulselive) API, English Premier League Season 2026/2027.",
   "nextMatch": {
     "id": "2027-01-03-chelsea-newcastle-united",
     "fixtureId": 129107,
@@ -346,6 +346,18 @@ window.CHELSEA_DATA = {
     ],
     [
       4,
+      "Leeds United",
+      19,
+      9,
+      6,
+      4,
+      30,
+      15,
+      15,
+      33
+    ],
+    [
+      5,
       "Liverpool",
       18,
       9,
@@ -355,18 +367,6 @@ window.CHELSEA_DATA = {
       19,
       10,
       33
-    ],
-    [
-      5,
-      "Leeds United",
-      18,
-      8,
-      6,
-      4,
-      27,
-      14,
-      13,
-      30
     ],
     [
       6,
@@ -467,13 +467,13 @@ window.CHELSEA_DATA = {
     [
       14,
       "Everton",
-      18,
+      19,
       4,
       7,
-      7,
-      18,
-      25,
-      -7,
+      8,
+      19,
+      28,
+      -9,
       19
     ],
     [
